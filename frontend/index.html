@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Basket | Premium Marketplace</title>
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span>🚚 Free Shipping on Orders Above ₹999</span>
+        <span>🔄 Easy Returns</span>
+        <span>🎁 Daily Offers</span>
+        <span>📞 Customer Support</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="components/track-order.html">Track Order</a>
+        <a href="components/help-center.html">Help Center</a>
+        <div class="top-bar-socials" style="display: flex; gap: var(--spacing-sm); margin-left: var(--spacing-md);">
+          <a href="#" class="social-icon-top"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-github"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="logo-container">
+        <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+        <span class="logo-text text-gradient">QuickBasket</span>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <select class="search-category-select">
+            <option>All</option>
+            <option>Electronics</option>
+            <option>Fashion</option>
+            <option>Home</option>
+          </select>
+          <input type="text" class="search-input" placeholder="Search premium products, brands, and categories..."
+            id="searchInput" autocomplete="off">
+          <button class="voice-search-btn" id="voiceSearchBtn" title="Voice Search"
+            style="margin-right: 8px; color: var(--text-muted); cursor: pointer;"><i
+              class="fas fa-microphone"></i></button>
+          <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+        <!-- Search suggestions dropdown -->
+        <div class="search-suggestions glass-panel" id="searchSuggestions"
+          style="display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 1000; margin-top: 5px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); max-height: 300px; overflow-y: auto;">
+          <div class="suggestion-item"
+            style="padding: 10px 15px; cursor: pointer; border-bottom: 1px solid var(--border-color); transition: background 0.2s;">
+            iPhone 14 Pro Max</div>
+          <div class="suggestion-item"
+            style="padding: 10px 15px; cursor: pointer; border-bottom: 1px solid var(--border-color); transition: background 0.2s;">
+            Wireless Earbuds</div>
+          <div class="suggestion-item"
+            style="padding: 10px 15px; cursor: pointer; border-bottom: 1px solid var(--border-color); transition: background 0.2s;">
+            Running Shoes</div>
+          <div class="suggestion-item" style="padding: 10px 15px; cursor: pointer; transition: background 0.2s;">
+            Mechanical Keyboard</div>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- Dark Mode Toggle -->
+        <button class="action-btn" id="darkModeToggle" title="Toggle Theme">
+          <i class="fas fa-moon"></i>
+        </button>
+
+        <!-- Compare Icon -->
+        <a href="components/compare.html" class="action-btn" title="Compare Products">
+          <i class="fas fa-balance-scale"></i>
+          <span class="badge" id="compareCount">0</span>
+        </a>
+
+        <!-- Wishlist Icon -->
+        <a href="components/wishlist.html" class="action-btn" title="Wishlist">
+          <i class="far fa-heart"></i>
+          <span class="badge" id="wishlistCount">3</span>
+        </a>
+
+        <!-- Notification Icon with Dropdown -->
+        <div style="position: relative;">
+          <button class="action-btn" id="notificationBtn" title="Notifications">
+            <i class="far fa-bell"></i>
+            <span class="badge" id="notificationCount">4</span>
+          </button>
+          <div class="dropdown-menu notifications-dropdown glass-panel" id="notificationsDropdown"
+            style="display: none; position: absolute; top: 100%; right: 0; width: 300px; z-index: 1000; margin-top: 10px; border-radius: var(--radius-md); padding: 10px; box-shadow: var(--shadow-lg);">
+            <div
+              style="font-weight: 600; padding: 5px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; font-size: 0.9rem;">
+              <span>Notifications</span>
+              <a href="components/notifications.html" style="color: var(--primary); font-size: 0.8rem;">View All</a>
+            </div>
+            <div style="padding: 10px 5px; font-size: 0.85rem; border-bottom: 1px solid var(--border-color);">
+              <strong>🔥 50% OFF Sale!</strong>
+              <div style="color: var(--text-muted);">Get huge discounts on trending electronics.</div>
+            </div>
+            <div style="padding: 10px 5px; font-size: 0.85rem; border-bottom: 1px solid var(--border-color);">
+              <strong>📦 Order Dispatched</strong>
+              <div style="color: var(--text-muted);">Your order #10243 has been shipped.</div>
+            </div>
+            <div style="padding: 10px 5px; font-size: 0.85rem; border-bottom: 1px solid var(--border-color);">
+              <strong>🎉 Welcome Offer</strong>
+              <div style="color: var(--text-muted);">Use code FIRST500 for ₹500 discount!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cart Icon -->
+        <a href="components/cart.html" class="action-btn" title="Shopping Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge" id="cartCount">2</span>
+        </a>
+
+        <!-- User Profile Dropdown -->
+        <div style="position: relative;">
+          <div class="user-action" id="userMenuBtn">
+            <div class="user-avatar">AJ</div>
+            <div class="user-info">
+              <span class="user-name">Alex Johnson</span>
+              <span class="user-role">Premium Member</span>
+            </div>
+            <i class="fas fa-chevron-down" style="font-size: 0.75rem; margin-left: 4px; color: var(--text-muted);"></i>
+          </div>
+          <div class="dropdown-menu profile-dropdown glass-panel" id="profileDropdown"
+            style="display: none; position: absolute; top: 100%; right: 0; width: 220px; z-index: 1000; margin-top: 10px; border-radius: var(--radius-md); padding: 10px; box-shadow: var(--shadow-lg);">
+            <ul style="display: flex; flex-direction: column; gap: 8px;">
+              <li><a href="components/profile.html"
+                  style="display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 4px; transition: background 0.2s;"><i
+                    class="far fa-user"></i> My Profile</a></li>
+              <li><a href="components/orders.html"
+                  style="display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 4px; transition: background 0.2s;"><i
+                    class="fas fa-box"></i> My Orders</a></li>
+              <li><a href="components/seller-dashboard.html"
+                  style="display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 4px; transition: background 0.2s;"><i
+                    class="fas fa-chart-line"></i> Seller Dashboard</a></li>
+              <li><a href="components/help-center.html"
+                  style="display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 4px; transition: background 0.2s;"><i
+                    class="far fa-question-circle"></i> Help Center</a></li>
+              <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 4px 0;">
+              <li><a href="#" id="logoutBtn"
+                  style="display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 4px; transition: background 0.2s; color: var(--secondary);"><i
+                    class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Menu -->
+  <nav class="main-nav">
+    <div class="container nav-inner">
+      <a href="components/categories.html" class="all-categories-btn"
+        style="color: white; display: flex; align-items: center; gap: 10px;">
+        <i class="fas fa-bars"></i>
+        Shop by Category
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="components/shop.html" class="nav-link">Shop</a></li>
+        <li><a href="components/categories.html" class="nav-link">Categories</a></li>
+        <li><a href="components/seller.html" class="nav-link">Become a Seller</a></li>
+        <li><a href="components/blog.html" class="nav-link">Blog</a></li>
+        <li><a href="components/contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="container hero-section animate-on-scroll">
+    <div class="hero-grid">
+
+      <!-- Sidebar Menu (Desktop) -->
+      <aside class="hero-sidebar">
+        <div class="sidebar-menu">
+          <div class="sidebar-item">
+            <div class="sidebar-item-content">
+              <i class="sidebar-icon fas fa-mobile-alt"></i>
+              <span>Electronics & Mobiles</span>
+            </div>
+            <i class="fas fa-chevron-right" style="font-size: 0.8rem; color: var(--text-light)"></i>
+
+            <!-- Mega Menu -->
+            <div class="mega-menu glass-panel">
+              <div class="mega-column">
+                <h4>Smartphones</h4>
+                <ul>
+                  <li><a href="components/shop.html?category=smartphones">Apple iPhone</a></li>
+                  <li><a href="components/shop.html?category=smartphones">Samsung Galaxy</a></li>
+                  <li><a href="components/shop.html?category=smartphones">Google Pixel</a></li>
+                  <li><a href="components/shop.html?category=smartphones">OnePlus</a></li>
+                </ul>
+              </div>
+              <div class="mega-column">
+                <h4>Laptops & PCs</h4>
+                <ul>
+                  <li><a href="components/shop.html?category=laptops">MacBooks</a></li>
+                  <li><a href="components/shop.html?category=laptops">Gaming Laptops</a></li>
+                  <li><a href="components/shop.html?category=laptops">Monitors</a></li>
+                  <li><a href="components/shop.html?category=laptops">Components</a></li>
+                </ul>
+              </div>
+              <div class="mega-column">
+                <img
+                  src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                  alt="Promo" style="border-radius: var(--radius-md);">
+              </div>
+            </div>
+          </div>
+          <div class="sidebar-item">
+            <div class="sidebar-item-content">
+              <i class="sidebar-icon fas fa-tshirt"></i>
+              <span>Fashion & Apparel</span>
+            </div>
+            <i class="fas fa-chevron-right" style="font-size: 0.8rem; color: var(--text-light)"></i>
+          </div>
+          <div class="sidebar-item">
+            <div class="sidebar-item-content">
+              <i class="sidebar-icon fas fa-home"></i>
+              <span>Home & Furniture</span>
+            </div>
+          </div>
+          <div class="sidebar-item">
+            <div class="sidebar-item-content">
+              <i class="sidebar-icon fas fa-dumbbell"></i>
+              <span>Sports & Outdoors</span>
+            </div>
+          </div>
+          <div class="sidebar-item">
+            <div class="sidebar-item-content">
+              <i class="sidebar-icon fas fa-gamepad"></i>
+              <span>Toys & Gaming</span>
+            </div>
+          </div>
+          <div class="sidebar-item">
+            <div class="sidebar-item-content">
+              <i class="sidebar-icon fas fa-car"></i>
+              <span>Automotive</span>
+            </div>
+          </div>
+          <div class="sidebar-item">
+            <div class="sidebar-item-content">
+              <i class="sidebar-icon fas fa-paw"></i>
+              <span>Pet Supplies</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Hero Slider -->
+      <div class="hero-slider-container" style="position: relative; overflow: hidden; border-radius: var(--radius-xl);">
+        <div class="hero-slider" id="heroSlider">
+          <div class="slide"
+            style="background-image: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); position: relative;">
+            <!-- Floating Offer Badge -->
+            <div
+              style="position: absolute; top: 20px; right: 20px; background: var(--gradient-accent); color: white; padding: 8px 16px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.85rem; box-shadow: var(--shadow-glow); z-index: 10; animation: floatBadge 3s ease-in-out infinite;">
+              70% OFF</div>
+            <div class="slide-content">
+              <span class="slide-tag">Mega Sale Event</span>
+              <h2 class="slide-title">Up to <span class="text-gradient">70% Off</span> on Electronics</h2>
+              <p class="slide-desc">Discover the latest gadgets and smart devices at unbeatable prices. Limited time
+                offer!</p>
+              <a href="components/shop.html" class="btn btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="slide"
+            style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); position: relative;">
+            <!-- Floating Offer Badge -->
+            <div
+              style="position: absolute; top: 20px; right: 20px; background: var(--gradient-primary); color: white; padding: 8px 16px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.85rem; box-shadow: var(--shadow-glow); z-index: 10; animation: floatBadge 3s ease-in-out infinite 1.5s;">
+              NEW ARRIVALS</div>
+            <div class="slide-content">
+              <span class="slide-tag">New Collection</span>
+              <h2 class="slide-title">Summer Fashion Trends 2024</h2>
+              <p class="slide-desc">Upgrade your wardrobe with our fresh arrivals from top premium brands.</p>
+              <a href="components/shop.html" class="btn btn-primary">Explore Trends <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <button class="slider-arrow slider-prev" onclick="moveSlider(-1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-arrow slider-next" onclick="moveSlider(1)"><i class="fas fa-chevron-right"></i></button>
+        <div class="slider-controls">
+          <div class="slider-dot active" onclick="setSlide(0)"></div>
+          <div class="slider-dot" onclick="setSlide(1)"></div>
+        </div>
+      </div>
+
+      <!-- Hero Promos -->
+      <div class="hero-promos">
+        <div class="promo-card"
+          style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'); position: relative;">
+          <div
+            style="position: absolute; top: 15px; left: 15px; background: #DC2626; color: white; padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 0.75rem;">
+            LTD STOCK</div>
+          <div class="promo-content">
+            <h3>Sneaker Drop</h3>
+            <p>Exclusive limited editions</p>
+            <a href="components/shop.html?category=footwear" class="link-btn">Shop Collection</a>
+          </div>
+        </div>
+        <div class="promo-card"
+          style="background-image: url('https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'); position: relative;">
+          <div
+            style="position: absolute; top: 15px; left: 15px; background: #059669; color: white; padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 0.75rem;">
+            TRENDING</div>
+          <div class="promo-content">
+            <h3>Smart Watches</h3>
+            <p>Track your fitness goals</p>
+            <a href="components/shop.html?category=wearables" class="link-btn">View Offers</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Quick Shortcuts -->
+      <div class="category-shortcuts"
+        style="grid-column: span 3; display: flex; justify-content: center; gap: var(--spacing-md); flex-wrap: wrap; margin-top: var(--spacing-lg); padding: var(--spacing-sm) var(--spacing-xl); background: var(--glass-bg); border-radius: var(--radius-pill); border: var(--border-glass); box-shadow: var(--shadow-sm);">
+        <a href="components/shop.html?category=electronics"
+          style="display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: var(--radius-pill); background: rgba(79, 70, 229, 0.08); color: var(--primary); font-weight: 600; font-size: 0.9rem; transition: all 0.3s;"><i
+            class="fas fa-mobile-alt"></i> Electronics</a>
+        <a href="components/shop.html?category=fashion"
+          style="display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: var(--radius-pill); background: rgba(236, 72, 153, 0.08); color: var(--secondary); font-weight: 600; font-size: 0.9rem; transition: all 0.3s;"><i
+            class="fas fa-tshirt"></i> Fashion</a>
+        <a href="components/shop.html?category=home"
+          style="display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: var(--radius-pill); background: rgba(245, 158, 11, 0.08); color: var(--accent); font-weight: 600; font-size: 0.9rem; transition: all 0.3s;"><i
+            class="fas fa-home"></i> Home</a>
+        <a href="components/shop.html?category=sports"
+          style="display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: var(--radius-pill); background: rgba(16, 185, 129, 0.08); color: #10B981; font-weight: 600; font-size: 0.9rem; transition: all 0.3s;"><i
+            class="fas fa-dumbbell"></i> Sports</a>
+        <a href="components/shop.html?category=toys"
+          style="display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: var(--radius-pill); background: rgba(139, 92, 246, 0.08); color: #8B5CF6; font-weight: 600; font-size: 0.9rem; transition: all 0.3s;"><i
+            class="fas fa-gamepad"></i> Toys</a>
+        <a href="components/shop.html?category=automotive"
+          style="display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: var(--radius-pill); background: rgba(59, 130, 246, 0.08); color: #3B82F6; font-weight: 600; font-size: 0.9rem; transition: all 0.3s;"><i
+            class="fas fa-car"></i> Automotive</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Feature Strip (Trust Features) -->
+  <section class="feature-strip animate-on-scroll" style="position: relative;">
+    <div class="container feature-grid">
+      <div class="feature-item" style="cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s;"
+        onclick="showToast('Free shipping on all items over ₹999!', 'info')">
+        <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+        <div class="feature-text">
+          <h4 style="font-weight: 700;">Free Shipping</h4>
+          <p>On orders over ₹999</p>
+        </div>
+      </div>
+      <div class="feature-item" style="cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s;"
+        onclick="showToast('Easy 30-day hassle-free returns!', 'info')">
+        <div class="feature-icon"><i class="fas fa-undo"></i></div>
+        <div class="feature-text">
+          <h4 style="font-weight: 700;">Easy Returns</h4>
+          <p>30 Days Return Policy</p>
+        </div>
+      </div>
+      <div class="feature-item" style="cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s;"
+        onclick="showToast('All transactions are fully encrypted and secure.', 'info')">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="feature-text">
+          <h4 style="font-weight: 700;">Secure Payment</h4>
+          <p>100% Protected Checkout</p>
+        </div>
+      </div>
+      <div class="feature-item" style="cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s;"
+        onclick="showToast('Our support staff is ready to help 24/7!', 'info')">
+        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+        <div class="feature-text">
+          <h4 style="font-weight: 700;">24/7 Support</h4>
+          <p>Dedicated Customer Help</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unified Product Showcase Section -->
+  <section class="container section-padding animate-on-scroll" style="margin-bottom: var(--spacing-xl);">
+    <div style="text-align: center; margin-bottom: var(--spacing-xl);">
+      <h2 class="section-title">Discover Products</h2>
+      <p class="section-subtitle">Explore our handpicked premium collections</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="showcase-tabs">
+      <button class="showcase-tab-btn active" data-category="recommended">Recommended For You</button>
+      <button class="showcase-tab-btn" data-category="flashdeals">Flash Deals 🔥</button>
+      <button class="showcase-tab-btn" data-category="bestsellers">Best Sellers</button>
+      <button class="showcase-tab-btn" data-category="newarrivals">New Arrivals</button>
+      <button class="showcase-tab-btn" data-category="recentlyviewed">Recently Viewed</button>
+    </div>
+
+    <!-- Product Grid Showcase -->
+    <div class="showcase-grid" id="showcaseGrid">
+      <!-- Cards will be dynamically injected here via script.js -->
+    </div>
+  </section>
+
+  <!-- Quick View Modal -->
+  <div class="quickview-modal" id="quickViewModal">
+    <div class="quickview-overlay" onclick="closeQuickView()"></div>
+    <div class="quickview-content-wrapper">
+      <button class="quickview-close-btn" onclick="closeQuickView()"><i class="fas fa-times"></i></button>
+      <div class="quickview-body" id="quickViewBody">
+        <!-- Content dynamically injected via script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Continue Shopping -->
+  <section class="container animate-on-scroll" style="margin-bottom: var(--spacing-3xl);">
+    <div class="glass-panel"
+      style="padding: var(--spacing-lg) var(--spacing-xl); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); flex-wrap: wrap;">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <div
+          style="width: 50px; height: 50px; border-radius: 50%; background: rgba(79,70,229,0.1); display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.25rem;">
+          <i class="fas fa-shopping-basket"></i></div>
+        <div>
+          <h4 style="font-weight: 700; font-size: 1.1rem; color: var(--text-main);">Continue Shopping for Audio Devices?
+          </h4>
+          <p style="font-size: 0.875rem; color: var(--text-muted);">See new stocks and discount offers on speakers,
+            wireless earbuds, and more.</p>
+        </div>
+      </div>
+      <a href="components/shop.html?category=audio" class="btn btn-primary">Browse Audio & Sound <i
+          class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- 6. Customer Reviews -->
+  <section class="container section-padding animate-on-scroll">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Verified Customer Reviews</h2>
+        <p class="section-subtitle">What our happy buyers say about their shopping experience</p>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-lg);">
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <strong style="color: var(--text-main);">Rohan Sharma</strong>
+          <span style="font-size: 0.8rem; color: #10B981;"><i class="fas fa-check-circle"></i> Verified Buyer</span>
+        </div>
+        <div style="color: var(--accent); margin-bottom: 10px;">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">"Super fast delivery! The headphones were packed
+          perfectly. The active noise cancellation on this model is absolute magic."</p>
+      </div>
+
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <strong style="color: var(--text-main);">Meera Patel</strong>
+          <span style="font-size: 0.8rem; color: #10B981;"><i class="fas fa-check-circle"></i> Verified Buyer</span>
+        </div>
+        <div style="color: var(--accent); margin-bottom: 10px;">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="far fa-star"></i>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">"Excellent returns support. Had a slight issue with
+          shoes sizing and they pickup-exchanged the item within 48 hours. Quick Basket rocks!"</p>
+      </div>
+
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <strong style="color: var(--text-main);">Vikram Singh</strong>
+          <span style="font-size: 0.8rem; color: #10B981;"><i class="fas fa-check-circle"></i> Verified Buyer</span>
+        </div>
+        <div style="color: var(--accent); margin-bottom: 10px;">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">"The dark mode layout on the site makes shopping in the
+          evening very comfortable. Easy tracking, secure checkout payments. Highly recommend."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Statistics Section -->
+  <section class="container animate-on-scroll" style="margin-bottom: var(--spacing-3xl);">
+    <div
+      style="background: var(--gradient-primary); border-radius: var(--radius-xl); padding: var(--spacing-2xl); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-xl); text-align: center; color: white; box-shadow: var(--shadow-glow);">
+      <div>
+        <div style="font-size: 3rem; font-weight: 800; font-family: var(--font-heading);">1M+</div>
+        <div style="opacity: 0.9; font-size: 1rem; font-weight: 500;">Happy Customers</div>
+      </div>
+      <div>
+        <div style="font-size: 3rem; font-weight: 800; font-family: var(--font-heading);">50K+</div>
+        <div style="opacity: 0.9; font-size: 1rem; font-weight: 500;">Premium Products</div>
+      </div>
+      <div>
+        <div style="font-size: 3rem; font-weight: 800; font-family: var(--font-heading);">20K+</div>
+        <div style="opacity: 0.9; font-size: 1rem; font-weight: 500;">Verified Sellers</div>
+      </div>
+      <div>
+        <div style="font-size: 3rem; font-weight: 800; font-family: var(--font-heading);">500+</div>
+        <div style="opacity: 0.9; font-size: 1rem; font-weight: 500;">Global Brands</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Bento Grid -->
+  <section class="container section-padding animate-on-scroll">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Trending Categories</h2>
+        <p class="section-subtitle">Explore the most popular sections based on what's hot right now.</p>
+      </div>
+      <a href="#" class="btn btn-secondary">Discover More</a>
+    </div>
+
+    <div class="bento-grid">
+      <!-- Large Item -->
+      <div class="bento-item large">
+        <div class="bento-content">
+          <span class="slide-tag" style="background: white; color: var(--primary);">Premium Edition</span>
+          <h3 class="section-title" style="font-size: 2rem; margin-top: 1rem;">Next-Gen Gaming Consoles</h3>
+          <p style="margin-top: 1rem; color: var(--text-muted);">Experience unmatched performance and graphics.</p>
+          <button class="btn btn-primary" style="margin-top: 1.5rem;">Shop Gaming <i
+              class="fas fa-arrow-right"></i></button>
+        </div>
+        <img
+          src="https://images.unsplash.com/photo-1605901309584-818e25960b8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+          alt="Gaming">
+      </div>
+
+      <!-- Normal Item -->
+      <div class="bento-item">
+        <div class="bento-content">
+          <h3 style="font-size: 1.25rem;">Smart Home Devices</h3>
+          <a href="#" class="link-btn" style="color: var(--primary); margin-top: 0.5rem;">Explore</a>
+        </div>
+        <img
+          src="https://images.unsplash.com/photo-1558089687-f282ffcbc126?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+          alt="Smart Home">
+      </div>
+
+      <!-- Normal Item -->
+      <div class="bento-item">
+        <div class="bento-content">
+          <h3 style="font-size: 1.25rem;">Fitness Equipment</h3>
+          <a href="#" class="link-btn" style="color: var(--primary); margin-top: 0.5rem;">Explore</a>
+        </div>
+        <img
+          src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+          alt="Fitness">
+      </div>
+
+      <!-- Medium Horizontal Item -->
+      <div class="bento-item medium-h">
+        <div class="bento-content" style="max-width: 50%;">
+          <span class="product-badge badge-new" style="display: inline-block; margin-bottom: 0.5rem;">Fresh
+            Arrival</span>
+          <h3 style="font-size: 1.5rem;">Designer Perfumes & Fragrances</h3>
+          <p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.875rem;">Exclusive scents from premium
+            brands around the world.</p>
+          <a href="#" class="link-btn" style="color: var(--primary); margin-top: 1rem;">Shop Beauty</a>
+        </div>
+        <img
+          src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+          alt="Perfume" style="width: 50%; right: 0;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Horizontal Scroll: Top Brands -->
+  <section class="brands-section animate-on-scroll">
+    <div class="container">
+      <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--spacing-xl);">
+        <div>
+          <h2 class="section-title">Official Brands</h2>
+          <p class="section-subtitle">Shop directly from your favourite brands</p>
+        </div>
+        <a href="brands.html" class="btn btn-secondary glass-pill-btn">View All Brands</a>
+      </div>
+
+      <!-- Glowing Gradient Divider -->
+      <div class="brand-divider"></div>
+
+      <!-- Brand Carousel Wrapper -->
+      <div class="brand-carousel-container">
+        <!-- Navigation Arrows -->
+        <button class="carousel-arrow prev" onclick="scrollBrands(-1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="carousel-arrow next" onclick="scrollBrands(1)"><i class="fas fa-chevron-right"></i></button>
+
+        <div class="brands-logo-row" id="brandsScroll">
+          <!-- Brand Item 1 (Apple) -->
+          <a href="components/shop.html?brand=apple" class="brand-logo-item" style="--brand-color: #FFFFFF;">
+            <div class="logo-glow"></div>
+            <div class="brand-logo-img"><i class="fab fa-apple"></i></div>
+            <div class="brand-info-wrap">
+              <span class="brand-info-name">Apple</span>
+              <span class="brand-info-count">620 Products</span>
+            </div>
+            <div class="brand-underline" style="background-color: #FFFFFF;"></div>
+          </a>
+
+          <!-- Brand Item 2 (Samsung) -->
+          <a href="components/shop.html?brand=samsung" class="brand-logo-item" style="--brand-color: #3B82F6;">
+            <div class="logo-glow"></div>
+            <div class="brand-logo-img" style="font-family: var(--font-heading); font-weight: 800; font-size: 1.6rem; letter-spacing: 1px;">SAMSUNG</div>
+            <div class="brand-info-wrap">
+              <span class="brand-info-name">Samsung</span>
+              <span class="brand-info-count">340 Products</span>
+            </div>
+            <div class="brand-underline" style="background-color: #3B82F6;"></div>
+          </a>
+
+          <!-- Brand Item 3 (Sony) -->
+          <a href="components/shop.html?brand=sony" class="brand-logo-item" style="--brand-color: #8B5CF6;">
+            <div class="logo-glow"></div>
+            <div class="brand-logo-img" style="font-family: serif; font-weight: 700; font-size: 1.8rem; letter-spacing: 2px;">SONY</div>
+            <div class="brand-info-wrap">
+              <span class="brand-info-name">Sony</span>
+              <span class="brand-info-count">230 Products</span>
+            </div>
+            <div class="brand-underline" style="background-color: #8B5CF6;"></div>
+          </a>
+
+          <!-- Brand Item 4 (Nike) -->
+          <a href="components/shop.html?brand=nike" class="brand-logo-item" style="--brand-color: #FF5722;">
+            <div class="logo-glow"></div>
+            <div class="brand-logo-img"><i class="fab fa-kickstarter-k" style="transform: skewX(-15deg); font-weight: 900; font-style: italic;"></i></div>
+            <div class="brand-info-wrap">
+              <span class="brand-info-name">Nike</span>
+              <span class="brand-info-count">180 Products</span>
+            </div>
+            <div class="brand-underline" style="background-color: #FF5722;"></div>
+          </a>
+
+          <!-- Brand Item 5 (Microsoft) -->
+          <a href="components/shop.html?brand=microsoft" class="brand-logo-item" style="--brand-color: #107C10;">
+            <div class="logo-glow"></div>
+            <div class="brand-logo-img">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 36px; height: 36px;">
+                <div style="background: #F25022; width: 16px; height: 16px;"></div>
+                <div style="background: #7FBA00; width: 16px; height: 16px;"></div>
+                <div style="background: #00A4EF; width: 16px; height: 16px;"></div>
+                <div style="background: #FFB900; width: 16px; height: 16px;"></div>
+              </div>
+            </div>
+            <div class="brand-info-wrap">
+              <span class="brand-info-name">Microsoft</span>
+              <span class="brand-info-count">320 Products</span>
+            </div>
+            <div class="brand-underline" style="background-color: #7FBA00;"></div>
+          </a>
+
+          <!-- Brand Item 6 (Dell) -->
+          <a href="components/shop.html?brand=dell" class="brand-logo-item" style="--brand-color: #0076CE;">
+            <div class="logo-glow"></div>
+            <div class="brand-logo-img" style="font-family: var(--font-heading); font-weight: 800; font-size: 1.75rem; letter-spacing: -1px; display: flex; align-items: center; gap: 1px;">D<span style="transform: rotate(-15deg); display: inline-block;">E</span>LL</div>
+            <div class="brand-info-wrap">
+              <span class="brand-info-name">Dell</span>
+              <span class="brand-info-count">150 Products</span>
+            </div>
+            <div class="brand-underline" style="background-color: #0076CE;"></div>
+          </a>
+
+          <!-- Brand Item 7 (HP) -->
+          <a href="components/shop.html?brand=hp" class="brand-logo-item" style="--brand-color: #0096D6;">
+            <div class="logo-glow"></div>
+            <div class="brand-logo-img" style="font-family: 'Outfit', sans-serif; font-style: italic; font-weight: 300; border: 3px solid #FFFFFF; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; letter-spacing: -3px; padding-right: 5px;">hp</div>
+            <div class="brand-info-wrap">
+              <span class="brand-info-name">HP</span>
+              <span class="brand-info-count">180 Products</span>
+            </div>
+            <div class="brand-underline" style="background-color: #0096D6;"></div>
+          </a>
+
+          <!-- Brand Item 8 (Adidas) -->
+          <a href="components/shop.html?brand=adidas" class="brand-logo-item" style="--brand-color: #EF4444;">
+            <div class="logo-glow"></div>
+            <div class="brand-logo-img" style="display: flex; align-items: flex-end; gap: 4px; height: 50px;">
+              <div style="width: 8px; height: 20px; background: #FFFFFF; transform: skewX(-20deg);"></div>
+              <div style="width: 8px; height: 32px; background: #FFFFFF; transform: skewX(-20deg);"></div>
+              <div style="width: 8px; height: 44px; background: #FFFFFF; transform: skewX(-20deg);"></div>
+            </div>
+            <div class="brand-info-wrap">
+              <span class="brand-info-name">Adidas</span>
+              <span class="brand-info-count">210 Products</span>
+            </div>
+            <div class="brand-underline" style="background-color: #EF4444;"></div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Glowing Gradient Divider -->
+      <div class="brand-divider"></div>
+    </div>
+  </section>
+
+  <!-- Seller Marketplace Form Section -->
+  <section class="container section-padding animate-on-scroll">
+    <div class="seller-section">
+      <div class="seller-content">
+        <h2>Become a <span class="text-gradient">Premium Seller</span></h2>
+        <p>Join thousands of successful businesses selling on Quick Basket. Reach millions of customers globally and
+          grow your revenue.</p>
+
+        <!-- Seller Features Cards Grid -->
+        <div
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+          <div class="glass-panel"
+            style="padding: 15px; border-radius: var(--radius-md); text-align: center; border: var(--border-glass);">
+            <div style="font-size: 1.5rem; color: var(--primary); margin-bottom: 8px;"><i class="fas fa-box"></i></div>
+            <strong style="display: block; font-size: 0.9rem; color: var(--text-main);">List Products</strong>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Simple upload tools</span>
+          </div>
+          <div class="glass-panel"
+            style="padding: 15px; border-radius: var(--radius-md); text-align: center; border: var(--border-glass);">
+            <div style="font-size: 1.5rem; color: var(--secondary); margin-bottom: 8px;"><i
+                class="fas fa-chart-line"></i></div>
+            <strong style="display: block; font-size: 0.9rem; color: var(--text-main);">Analytics Dashboard</strong>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Track performance</span>
+          </div>
+          <div class="glass-panel"
+            style="padding: 15px; border-radius: var(--radius-md); text-align: center; border: var(--border-glass);">
+            <div style="font-size: 1.5rem; color: var(--accent); margin-bottom: 8px;"><i class="fas fa-credit-card"></i>
+            </div>
+            <strong style="display: block; font-size: 0.9rem; color: var(--text-main);">Secure Payments</strong>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Faster payout cycles</span>
+          </div>
+          <div class="glass-panel"
+            style="padding: 15px; border-radius: var(--radius-md); text-align: center; border: var(--border-glass);">
+            <div style="font-size: 1.5rem; color: #10B981; margin-bottom: 8px;"><i class="fas fa-truck"></i></div>
+            <strong style="display: block; font-size: 0.9rem; color: var(--text-main);">Shipping Tools</strong>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Integrated logistics</span>
+          </div>
+          <div class="glass-panel"
+            style="padding: 15px; border-radius: var(--radius-md); text-align: center; border: var(--border-glass);">
+            <div style="font-size: 1.5rem; color: #8B5CF6; margin-bottom: 8px;"><i class="fas fa-star"></i></div>
+            <strong style="display: block; font-size: 0.9rem; color: var(--text-main);">Customer Reviews</strong>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Direct customer chat</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px;">
+          <a href="components/seller.html" class="btn btn-primary">Become Seller</a>
+          <a href="components/list-item.html" class="btn btn-secondary">Start Selling</a>
+          <a href="components/help-center.html" class="btn btn-secondary"
+            style="background: transparent; border: 1px solid var(--border-color);">Learn More</a>
+        </div>
+      </div>
+
+      <div class="seller-form-card">
+        <h3 style="margin-bottom: var(--spacing-lg); font-size: 1.5rem;">Register Your Business</h3>
+        <form id="sellerForm">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" placeholder="you@company.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-control" placeholder="+91 98765 43210" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Business Category</label>
+            <select class="form-control" required>
+              <option value="">Select Category</option>
+              <option value="electronics">Electronics</option>
+              <option value="fashion">Fashion & Apparel</option>
+              <option value="home">Home & Furniture</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-md);">Start
+            Selling Today <i class="fas fa-arrow-right"></i></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="container animate-on-scroll" style="margin-bottom: var(--spacing-3xl);">
+    <div
+      style="background: var(--gradient-primary); border-radius: var(--radius-xl); padding: var(--spacing-2xl); text-align: center; color: white; box-shadow: var(--shadow-glow); position: relative; overflow: hidden;">
+      <div
+        style="position: absolute; top: -50px; left: -50px; width: 150px; height: 150px; background: rgba(255,255,255,0.05); border-radius: 50%;">
+      </div>
+      <div
+        style="position: absolute; bottom: -50px; right: -50px; width: 150px; height: 150px; background: rgba(255,255,255,0.05); border-radius: 50%;">
+      </div>
+
+      <span
+        style="background: rgba(255,255,255,0.15); padding: 5px 12px; border-radius: var(--radius-pill); font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">Join
+        The Club</span>
+      <h2
+        style="font-size: 2.25rem; font-weight: 800; font-family: var(--font-heading); margin-top: 10px; margin-bottom: 5px;">
+        Get ₹500 OFF on your first order.</h2>
+      <p style="opacity: 0.9; max-width: 600px; margin: 0 auto var(--spacing-lg) auto; font-size: 1rem;">Subscribe to
+        get special offers, giveaways, and notifications on limited-stock items.</p>
+
+      <form id="newsletterForm" style="display: flex; gap: 10px; max-width: 500px; margin: 0 auto; flex-direction: row;"
+        onsubmit="event.preventDefault(); showToast('Subscribed successfully! Check your email for the ₹500 coupon code.', 'success'); this.reset();">
+        <input type="email" class="form-control" placeholder="Enter your email address" required
+          style="background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.25); color: white; border-radius: var(--radius-pill); flex: 1; outline: none; box-shadow: none;">
+        <button type="submit" class="btn btn-secondary"
+          style="border-radius: var(--radius-pill); font-weight: bold; background: white; color: var(--primary); transition: all 0.3s; padding: 0.75rem 1.5rem;"><i
+            class="fas fa-paper-plane"></i> Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer animate-on-scroll">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo-container"
+            style="margin-bottom: var(--spacing-lg); display: inline-flex; align-items: center; gap: 10px;">
+            <div class="logo-icon" style="width: 32px; height: 32px; font-size: 1.2rem;"><i
+                class="fas fa-shopping-bag"></i></div>
+            <span class="logo-text text-gradient" style="font-size: 1.25rem; font-weight: 800;">QuickBasket</span>
+          </a>
+          <p style="margin-bottom: var(--spacing-lg);">The premium destination for all your shopping needs. Discover
+            quality products, unbeatable deals, and a seamless shopping experience.</p>
+          <div class="social-links" style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="https://github.com" target="_blank" class="social-btn"
+              style="width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); color: white; transition: all 0.3s;"><i
+                class="fab fa-github"></i></a>
+            <a href="https://linkedin.com" target="_blank" class="social-btn"
+              style="width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); color: white; transition: all 0.3s;"><i
+                class="fab fa-linkedin-in"></i></a>
+            <a href="https://instagram.com" target="_blank" class="social-btn"
+              style="width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); color: white; transition: all 0.3s;"><i
+                class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com" target="_blank" class="social-btn"
+              style="width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); color: white; transition: all 0.3s;"><i
+                class="fab fa-x-twitter"></i></a>
+            <a href="https://youtube.com" target="_blank" class="social-btn"
+              style="width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); color: white; transition: all 0.3s;"><i
+                class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn"
+              style="width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); color: white; transition: all 0.3s;"
+              title="Portfolio"><i class="fas fa-globe"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="components/about.html">About Us</a></li>
+            <li><a href="components/careers.html">Careers</a></li>
+            <li><a href="components/blog.html">Blog</a></li>
+            <li><a href="components/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="components/terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="components/help-center.html">Help Center</a></li>
+            <li><a href="components/track-order.html">Track Order</a></li>
+            <li><a href="components/returns.html">Returns & Refunds</a></li>
+            <li><a href="components/contact.html">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul class="footer-links">
+            <li><a href="components/profile.html">My Profile</a></li>
+            <li><a href="components/wishlist.html">Wishlist</a></li>
+            <li><a href="components/seller.html">Become a Seller</a></li>
+            <li><a href="components/seller-dashboard.html">Seller Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Download App</h4>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="#"
+              style="display: flex; align-items: center; gap: 10px; background: #1E293B; padding: 10px 15px; border-radius: 8px; color: white; border: 1px solid rgba(255,255,255,0.1);"><i
+                class="fab fa-google-play" style="font-size: 1.5rem;"></i>
+              <div><span style="font-size: 0.7rem; display: block; opacity: 0.7;">GET IT ON</span> Google Play</div>
+            </a>
+            <a href="#"
+              style="display: flex; align-items: center; gap: 10px; background: #1E293B; padding: 10px 15px; border-radius: 8px; color: white; border: 1px solid rgba(255,255,255,0.1);"><i
+                class="fab fa-apple" style="font-size: 1.5rem;"></i>
+              <div><span style="font-size: 0.7rem; display: block; opacity: 0.7;">Download on the</span> App Store</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom"
+        style="margin-top: var(--spacing-xl); padding-top: var(--spacing-lg); border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+        <p>&copy; 2026 QuickBasket Marketplace. All rights reserved.</p>
+        <div class="payment-methods" style="display: flex; gap: 10px;">
+          <i class="fab fa-cc-visa" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+          <i class="fab fa-cc-mastercard" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+          <i class="fab fa-cc-paypal" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+          <i class="fab fa-cc-amex" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+
+</html>

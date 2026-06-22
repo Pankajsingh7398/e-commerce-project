@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Become a Seller | QuickBasket Premium Marketplace</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span>🚚 Free Shipping on Orders Above ₹999</span>
+        <span>🔄 Easy Returns</span>
+        <span>🎁 Daily Offers</span>
+        <span>📞 Customer Support</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="track-order.html">Track Order</a>
+        <a href="help-center.html">Help Center</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo-container">
+        <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+        <span class="logo-text text-gradient">QuickBasket</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container section-padding" style="min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 40px 0;">
+    <div class="glass-panel" style="width: 100%; max-width: 600px; padding: var(--spacing-2xl); border-radius: var(--radius-xl); border: var(--border-glass);">
+      <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 10px; text-align: center;">Register Store Profile</h2>
+      <p class="section-subtitle" style="text-align: center; margin-bottom: var(--spacing-xl);">Start selling to millions of active buyers</p>
+
+      <form id="sellerRegisterForm">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="name" required placeholder="Owner name" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="email" required placeholder="Business email" class="form-control">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+          <div class="form-group">
+            <label class="form-label">Store/Business Name</label>
+            <input type="text" id="storeName" required placeholder="E.g. Apple Express" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" id="phone" required placeholder="Contact phone" class="form-control">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+          <div class="form-group">
+            <label class="form-label">GST Number (Optional)</label>
+            <input type="text" id="gstNumber" placeholder="GSTIN (15 digits)" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="password" required placeholder="Choose password" class="form-control">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+          <label class="form-label">Store Address</label>
+          <input type="text" id="address" required placeholder="Warehouse or business address" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-weight: 600;">Create Seller Account <i class="fas fa-user-plus"></i></button>
+      </form>
+      <div style="text-align: center; margin-top: var(--spacing-lg); font-size: 0.9rem;">
+        <span style="color: var(--text-muted);">Already registered?</span> 
+        <a href="seller-login.html" style="color: var(--primary); font-weight: 600; text-decoration: none; margin-left: 5px;">Login here</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container" style="text-align: center; padding: 20px 0;">
+      <p>&copy; 2026 QuickBasket Marketplace. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script>
+    document.getElementById('sellerRegisterForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const storeName = document.getElementById('storeName').value;
+      const phone = document.getElementById('phone').value;
+      const gstNumber = document.getElementById('gstNumber').value;
+      const password = document.getElementById('password').value;
+      const address = document.getElementById('address').value;
+
+      try {
+        // Step 1: Register User
+        const userRes = await fetch(API_BASE + '/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password, role: 'seller' })
+        });
+
+        const userData = await userRes.json();
+        if (!userRes.ok) {
+          showToast(userData.message || 'Registration failed', 'error');
+          return;
+        }
+
+        // Step 2: Register Seller Profile
+        const sellerRes = await fetch(API_BASE + '/sellers/register', {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + userData.token
+          },
+          body: JSON.stringify({ storeName, businessEmail: email, phone, address, gstNumber })
+        });
+
+        const sellerData = await sellerRes.json();
+        if (sellerRes.ok) {
+          localStorage.setItem('token', userData.token);
+          localStorage.setItem('user', JSON.stringify(userData));
+          
+          showToast('Seller Profile submitted! Waiting for Admin Approval.', 'success');
+          
+          setTimeout(() => {
+            window.location.href = 'seller-dashboard.html';
+          }, 1500);
+        } else {
+          showToast(sellerData.message || 'Failed to submit seller details', 'error');
+        }
+      } catch (err) {
+        showToast('Server connection failed', 'error');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Login | QuickBasket Premium Marketplace</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span>🚚 Free Shipping on Orders Above ₹999</span>
+        <span>🔄 Easy Returns</span>
+        <span>🎁 Daily Offers</span>
+        <span>📞 Customer Support</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="track-order.html">Track Order</a>
+        <a href="help-center.html">Help Center</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo-container">
+        <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+        <span class="logo-text text-gradient">QuickBasket</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container section-padding" style="min-height: 70vh; display: flex; align-items: center; justify-content: center;">
+    <div class="glass-panel" style="width: 100%; max-width: 450px; padding: var(--spacing-2xl); border-radius: var(--radius-xl); border: var(--border-glass);">
+      <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 10px; text-align: center;">Seller Sign In</h2>
+      <p class="section-subtitle" style="text-align: center; margin-bottom: var(--spacing-xl);">Access your marketplace dashboard</p>
+
+      <form id="sellerLoginForm">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="email" required placeholder="Enter business email" class="form-control">
+        </div>
+        <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+          <label class="form-label">Password</label>
+          <input type="password" id="password" required placeholder="Enter password" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-weight: 600;">Sign In <i class="fas fa-sign-in-alt"></i></button>
+      </form>
+      <div style="text-align: center; margin-top: var(--spacing-lg); font-size: 0.9rem;">
+        <span style="color: var(--text-muted);">New to the platform?</span> 
+        <a href="seller-register.html" style="color: var(--primary); font-weight: 600; text-decoration: none; margin-left: 5px;">Register here</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container" style="text-align: center; padding: 20px 0;">
+      <p>&copy; 2026 QuickBasket Marketplace. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script>
+    document.getElementById('sellerLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const response = await fetch(API_BASE + '/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('user', JSON.stringify(data));
+          
+          showToast('Login successful!', 'success');
+          
+          setTimeout(() => {
+            if (data.role === 'admin') {
+              window.location.href = 'admin-dashboard.html';
+            } else {
+              window.location.href = 'seller-dashboard.html';
+            }
+          }, 1000);
+        } else {
+          showToast(data.message || 'Login failed', 'error');
+        }
+      } catch (err) {
+        showToast('Server connection failed', 'error');
+      }
+    });
+  </script>
+</body>
+</html>

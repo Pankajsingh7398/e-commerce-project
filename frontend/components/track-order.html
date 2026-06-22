@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order | QuickBasket Premium Marketplace</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span>🚚 Free Shipping on Orders Above ₹999</span>
+        <span>🔄 Easy Returns</span>
+        <span>🎁 Daily Offers</span>
+        <span>📞 Customer Support</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="track-order.html">Track Order</a>
+        <a href="help-center.html">Help Center</a>
+        <div class="top-bar-socials" style="display: flex; gap: var(--spacing-sm); margin-left: var(--spacing-md);">
+          <a href="#" class="social-icon-top"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-github"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo-container">
+        <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+        <span class="logo-text text-gradient">QuickBasket</span>
+      </a>
+
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <select class="search-category-select">
+            <option>All</option>
+            <option>Electronics</option>
+            <option>Fashion</option>
+            <option>Home</option>
+          </select>
+          <input type="text" class="search-input" placeholder="Search premium products..." id="searchInput" autocomplete="off">
+          <button class="voice-search-btn" id="voiceSearchBtn" title="Voice Search"><i class="fas fa-microphone"></i></button>
+          <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="search-suggestions glass-panel" id="searchSuggestions" style="display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 1000; margin-top: 5px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+          <div class="suggestion-item" style="padding: 10px 15px; cursor: pointer; border-bottom: 1px solid var(--border-color);">iPhone 14 Pro Max</div>
+          <div class="suggestion-item" style="padding: 10px 15px; cursor: pointer; border-bottom: 1px solid var(--border-color);">Wireless Earbuds</div>
+          <div class="suggestion-item" style="padding: 10px 15px; cursor: pointer; border-bottom: 1px solid var(--border-color);">Running Shoes</div>
+          <div class="suggestion-item" style="padding: 10px 15px; cursor: pointer;">Mechanical Keyboard</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="action-btn" id="darkModeToggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+        <a href="compare.html" class="action-btn" title="Compare"><i class="fas fa-balance-scale"></i><span class="badge" id="compareCount">0</span></a>
+        <a href="wishlist.html" class="action-btn" title="Wishlist"><i class="far fa-heart"></i><span class="badge" id="wishlistCount">0</span></a>
+        <div style="position: relative;">
+          <button class="action-btn" id="notificationBtn" title="Notifications"><i class="far fa-bell"></i><span class="badge" id="notificationCount">3</span></button>
+          <div class="dropdown-menu notifications-dropdown glass-panel" id="notificationsDropdown" style="display: none; position: absolute; top: 100%; right: 0; width: 300px; z-index: 1000; padding: 10px; margin-top: 10px;">
+            <div style="font-weight: 600; padding-bottom: 5px; border-bottom: 1px solid var(--border-color);">Notifications</div>
+            <div style="padding: 8px 0; font-size: 0.85rem; border-bottom: 1px solid var(--border-color);">🔥 New 50% Off Offer Active!</div>
+            <div style="padding: 8px 0; font-size: 0.85rem;">📦 Order dispatched successfully!</div>
+          </div>
+        </div>
+        <a href="cart.html" class="action-btn" title="Cart"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a>
+        <div style="position: relative;">
+          <div class="user-action" id="userMenuBtn">
+            <div class="user-avatar">AJ</div>
+            <div class="user-info"><span class="user-name">Alex Johnson</span></div>
+            <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+          </div>
+          <div class="dropdown-menu profile-dropdown glass-panel" id="profileDropdown" style="display: none; position: absolute; top: 100%; right: 0; width: 200px; z-index: 1000; padding: 10px; margin-top: 10px;">
+            <ul>
+              <li><a href="profile.html"><i class="far fa-user"></i> Profile</a></li>
+              <li><a href="orders.html"><i class="fas fa-box"></i> Orders</a></li>
+              <li><a href="seller-dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+              <hr style="margin: 5px 0; border-top: 1px solid var(--border-color);">
+              <li><a href="#" id="logoutBtn" style="color: var(--secondary);"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Menu -->
+  <nav class="main-nav">
+    <div class="container nav-inner">
+      <a href="categories.html" class="all-categories-btn"><i class="fas fa-bars"></i> Shop by Category</a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="shop.html" class="nav-link">Shop</a></li>
+        <li><a href="categories.html" class="nav-link">Categories</a></li>
+        <li><a href="seller.html" class="nav-link">Become a Seller</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="container section-padding">
+    <h2 class="section-title"><i class="fas fa-shipping-fast"></i> Shipment Tracking</h2>
+    <p class="section-subtitle" id="trackingOrderIdSubtitle" style="margin-bottom: var(--spacing-2xl);">Loading order tracking details...</p>
+
+    <div id="trackingContainer" class="glass-panel" style="padding: var(--spacing-xl); border-radius: var(--radius-xl); max-width: 600px; margin: 0 auto; border: var(--border-glass);">
+      <!-- Tracking timeline dynamically injected -->
+    </div>
+  </main>  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="logo-container" style="margin-bottom: var(--spacing-lg);">
+            <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+            <span class="logo-text text-gradient" style="color: white;">QuickBasket</span>
+          </a>
+          <p>The premium destination for all your shopping needs.</p>
+          <div class="social-links" style="display: flex; gap: 10px; margin-top: 15px;">
+            <a href="#" class="social-btn"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="help-center.html">Help Center</a></li>
+            <li><a href="track-order.html">Track Order</a></li>
+            <li><a href="returns.html">Returns & Refunds</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul class="footer-links">
+            <li><a href="profile.html">My Profile</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="seller.html">Become a Seller</a></li>
+            <li><a href="seller-dashboard.html">Seller Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom" style="margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; display: flex; justify-content: space-between;">
+        <p>&copy; 2026 QuickBasket Marketplace. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const container = document.getElementById('trackingContainer');
+      const subtitle = document.getElementById('trackingOrderIdSubtitle');
+      if (!container || !subtitle) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const orderId = params.get('id');
+
+      if (!orderId) {
+        subtitle.textContent = "Order ID is missing";
+        container.innerHTML = `
+          <div style="text-align: center; padding: 20px;">
+            <i class="fas fa-exclamation-circle" style="font-size: 3rem; color: #F59E0B; margin-bottom: 15px;"></i>
+            <h3>No Order ID Provided</h3>
+            <p style="color: var(--text-muted); margin: 10px 0 20px;">Please select an order from your history page to track.</p>
+            <a href="orders.html" class="btn btn-primary">Go to My Orders</a>
+          </div>`;
+        return;
+      }
+
+      const token = localStorage.getItem('token');
+      if (!token) {
+        subtitle.textContent = "Authentication Required";
+        container.innerHTML = `
+          <div style="text-align: center; padding: 20px;">
+            <i class="fas fa-lock" style="font-size: 3rem; color: var(--text-light); margin-bottom: 15px;"></i>
+            <h3>Login Required</h3>
+            <p style="color: var(--text-muted); margin: 10px 0 20px;">Please log in to track your order.</p>
+            <a href="profile.html" class="btn btn-primary">Go to Login</a>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = '<div style="text-align: center; padding: 20px;"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary);"></i><p style="margin-top: 10px; color: var(--text-muted);">Fetching details...</p></div>';
+
+      try {
+        const orders = await apiFetch('/orders');
+        const order = orders ? orders.find(o => o.id === orderId) : null;
+
+        if (!order) {
+          subtitle.textContent = "Order Not Found";
+          container.innerHTML = `
+            <div style="text-align: center; padding: 20px;">
+              <i class="fas fa-box-open" style="font-size: 3rem; color: var(--text-light); margin-bottom: 15px;"></i>
+              <h3>Order Not Found</h3>
+              <p style="color: var(--text-muted); margin: 10px 0 20px;">The order ID "${orderId}" was not found or doesn't belong to your account.</p>
+              <a href="orders.html" class="btn btn-primary">View All Orders</a>
+            </div>`;
+          return;
+        }
+
+        subtitle.innerHTML = `Real-time dispatch timeline of Order <strong>#${order.id}</strong>`;
+
+        const datePlaced = new Date(order.createdAt).toLocaleDateString('en-IN', {
+          day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+
+        // Determine active timeline steps
+        const status = order.status || 'Pending';
+        const isPlaced = true;
+        const isProcessing = ['Processing', 'Shipped', 'Delivered'].includes(status);
+        const isShipped = ['Shipped', 'Delivered'].includes(status);
+        const isDelivered = status === 'Delivered';
+
+        const greenDot = '#10B981';
+        const grayDot = 'var(--text-light)';
+
+        container.innerHTML = `
+          <div style="margin-bottom: 20px; padding: 12px; background: rgba(79,70,229,0.05); border-radius: var(--radius-sm); border-left: 3.5px solid var(--primary); font-size: 0.88rem; color: var(--text-muted);">
+            <i class="far fa-clock" style="margin-right: 6px; color: var(--primary);"></i>
+            <strong>Estimated Delivery:</strong> ${isDelivered ? 'Delivered successfully ✅' : 'Arriving within 2-3 business days'}
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 30px; position: relative; padding-left: 30px; margin-top: 25px;">
+            <!-- Connector Line -->
+            <div style="position: absolute; top: 10px; bottom: 10px; left: 9px; width: 2px; background: var(--border-color);"></div>
+
+            <!-- Step 1: Order Placed -->
+            <div style="position: relative;">
+              <div style="position: absolute; left: -30px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: ${greenDot}; border: 4px solid var(--surface-color);"></div>
+              <strong style="color: var(--text-main); display: block; font-size: 0.95rem;">Order Placed</strong>
+              <span style="font-size: 0.82rem; color: var(--text-muted);">Your order has been placed and received by the seller.</span>
+              <span style="font-size: 0.72rem; color: var(--text-light); display: block; margin-top: 2px;">${datePlaced}</span>
+            </div>
+
+            <!-- Step 2: Processing -->
+            <div style="position: relative;">
+              <div style="position: absolute; left: -30px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: ${isProcessing ? greenDot : grayDot}; border: 4px solid var(--surface-color);"></div>
+              <strong style="color: ${isProcessing ? 'var(--text-main)' : 'var(--text-muted)'}; display: block; font-size: 0.95rem;">Order Processing</strong>
+              <span style="font-size: 0.82rem; color: var(--text-muted);">Seller is packing your order and preparing shipment.</span>
+            </div>
+
+            <!-- Step 3: Shipped -->
+            <div style="position: relative;">
+              <div style="position: absolute; left: -30px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: ${isShipped ? greenDot : grayDot}; border: 4px solid var(--surface-color);"></div>
+              <strong style="color: ${isShipped ? 'var(--text-main)' : 'var(--text-muted)'}; display: block; font-size: 0.95rem;">Shipped</strong>
+              <span style="font-size: 0.82rem; color: var(--text-muted);">Package handed over to Logistics Hub and is in transit.</span>
+            </div>
+
+            <!-- Step 4: Delivered -->
+            <div style="position: relative;">
+              <div style="position: absolute; left: -30px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: ${isDelivered ? greenDot : grayDot}; border: 4px solid var(--surface-color);"></div>
+              <strong style="color: ${isDelivered ? 'var(--text-main)' : 'var(--text-muted)'}; display: block; font-size: 0.95rem;">Delivered</strong>
+              <span style="font-size: 0.82rem; color: var(--text-muted);">The package has been delivered to your address.</span>
+            </div>
+          </div>`;
+
+      } catch (err) {
+        console.error(err);
+        container.innerHTML = `
+          <div style="text-align: center; padding: 20px;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #EF4444; margin-bottom: 15px;"></i>
+            <h3>Failed to load tracking details</h3>
+            <p style="color: var(--text-muted); margin: 10px 0 20px;">An error occurred while connecting to the server.</p>
+            <button class="btn btn-primary" onclick="window.location.reload()">Retry</button>
+          </div>`;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Orders | Seller Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .dashboard-nav {
+      display: flex;
+      gap: 15px;
+      margin-bottom: var(--spacing-xl);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+    .dashboard-nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    .dashboard-nav-link:hover, .dashboard-nav-link.active {
+      color: var(--primary);
+    }
+    .status-tab {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.3s;
+    }
+    .status-tab.active, .status-tab:hover {
+      background: var(--primary);
+      color: white;
+      border-color: transparent;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo-container">
+        <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+        <span class="logo-text text-gradient">QuickBasket</span>
+      </a>
+      <div class="header-actions">
+        <a href="seller-dashboard.html" class="btn btn-secondary" style="padding: 5px 12px; font-size: 0.8rem;"><i class="fas fa-chevron-left"></i> Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section-padding" style="min-height: 80vh;">
+    <h2 class="section-title">Manage Customer Receipts</h2>
+    <p class="section-subtitle" style="margin-bottom: var(--spacing-lg);">Process fulfillment, print shipping receipts, and change status</p>
+
+    <div class="dashboard-nav">
+      <a href="seller-dashboard.html" class="dashboard-nav-link"><i class="fas fa-chart-line"></i> Summary</a>
+      <a href="seller-products.html" class="dashboard-nav-link"><i class="fas fa-box"></i> My Products</a>
+      <a href="seller-add-product.html" class="dashboard-nav-link"><i class="fas fa-plus"></i> Add Product</a>
+      <a href="seller-orders.html" class="dashboard-nav-link active"><i class="fas fa-shopping-cart"></i> Orders</a>
+      <a href="seller-earnings.html" class="dashboard-nav-link"><i class="fas fa-wallet"></i> Earnings</a>
+    </div>
+
+    <!-- Status Tabs -->
+    <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;" id="statusTabsRow">
+      <button class="status-tab active" onclick="filterStatus('all')">All Orders</button>
+      <button class="status-tab" onclick="filterStatus('Pending')">Pending</button>
+      <button class="status-tab" onclick="filterStatus('Processing')">Processing</button>
+      <button class="status-tab" onclick="filterStatus('Shipped')">Shipped</button>
+      <button class="status-tab" onclick="filterStatus('Delivered')">Delivered</button>
+      <button class="status-tab" onclick="filterStatus('Cancelled')">Cancelled</button>
+    </div>
+
+    <!-- Receipts Table -->
+    <div class="glass-panel" style="padding: var(--spacing-xl); border-radius: var(--radius-xl); border: var(--border-glass);">
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-muted);">
+              <th style="padding: 12px;">Order ID</th>
+              <th style="padding: 12px;">Items</th>
+              <th style="padding: 12px;">Customer</th>
+              <th style="padding: 12px;">Address</th>
+              <th style="padding: 12px;">Subtotal</th>
+              <th style="padding: 12px;">Status</th>
+              <th style="padding: 12px; text-align: center;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody">
+            <tr>
+              <td colspan="7" style="padding: 15px; text-align: center; color: var(--text-muted);">Loading orders...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script>
+    const token = localStorage.getItem('token');
+    let allOrders = [];
+    let currentFilter = 'all';
+
+    if (!token) {
+      window.location.href = 'seller-login.html';
+    }
+
+    async function loadOrders() {
+      try {
+        const response = await fetch(API_BASE + '/orders', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (!response.ok) throw new Error();
+        allOrders = await response.json();
+        renderOrders(allOrders);
+      } catch (err) {
+        showToast('Failed to fetch business orders', 'error');
+      }
+    }
+
+    function renderOrders(orders) {
+      const tbody = document.getElementById('ordersTableBody');
+      tbody.innerHTML = '';
+
+      const filtered = currentFilter === 'all' 
+        ? orders 
+        : orders.filter(o => o.status.toLowerCase() === currentFilter.toLowerCase());
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="padding: 20px; text-align: center; color: var(--text-muted);">No orders found.</td></tr>';
+        return;
+      }
+
+      filtered.forEach(o => {
+        const itemsList = o.products.map(p => `${p.name} (x${p.quantity})`).join(', ');
+        const tr = document.createElement('tr');
+        tr.style.borderBottom = '1px solid var(--border-color)';
+        tr.innerHTML = `
+          <td style="padding: 12px; font-weight: bold;">${o.id}</td>
+          <td style="padding: 12px; max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${itemsList}">${itemsList}</td>
+          <td style="padding: 12px;">${o.customerName}</td>
+          <td style="padding: 12px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${o.address}">${o.address}</td>
+          <td style="padding: 12px; font-weight: bold;">₹${o.totalPrice.toLocaleString('en-IN')}</td>
+          <td style="padding: 12px;">
+            <span style="font-weight: bold; color: ${o.status === 'Cancelled' ? '#EF4444' : '#10B981'}">${o.status}</span>
+          </td>
+          <td style="padding: 12px; text-align: center;">
+            <select onchange="updateOrderStatus('${o.id}', this.value)" style="padding: 5px; border-radius: 4px; border: 1px solid var(--border-color); background: transparent; color: white;">
+              <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''} style="background:#0F172A;">Pending</option>
+              <option value="Processing" ${o.status === 'Processing' ? 'selected' : ''} style="background:#0F172A;">Processing</option>
+              <option value="Shipped" ${o.status === 'Shipped' ? 'selected' : ''} style="background:#0F172A;">Shipped</option>
+              <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''} style="background:#0F172A;">Delivered</option>
+              <option value="Cancelled" ${o.status === 'Cancelled' ? 'selected' : ''} style="background:#0F172A;">Cancelled</option>
+            </select>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterStatus(status) {
+      currentFilter = status;
+      
+      // Update active tabs
+      const tabs = document.querySelectorAll('.status-tab');
+      tabs.forEach(tab => {
+        if (tab.innerText.toLowerCase().includes(status.toLowerCase()) || (status === 'all' && tab.innerText.includes('All'))) {
+          tab.classList.add('active');
+        } else {
+          tab.classList.remove('active');
+        }
+      });
+
+      renderOrders(allOrders);
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      try {
+        const response = await fetch(API_BASE + '/orders/' + orderId, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify({ status: newStatus })
+        });
+        if (response.ok) {
+          showToast('Order status updated to ' + newStatus, 'success');
+          loadOrders();
+        } else {
+          showToast('Failed to update status', 'error');
+        }
+      } catch (err) {
+        showToast('Error connecting to server', 'error');
+      }
+    }
+
+    window.onload = loadOrders;
+  </script>
+</body>
+</html>

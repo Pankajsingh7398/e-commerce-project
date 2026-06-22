@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | QuickBasket Premium Marketplace</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .profile-avatar {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: var(--gradient-primary); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; font-weight: 800;
+      margin: 0 auto 15px auto;
+      letter-spacing: 1px;
+    }
+    .tab-btn {
+      padding: 8px 18px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color); background: transparent;
+      color: var(--text-muted); cursor: pointer; font-weight: 600;
+      font-size: 0.9rem; transition: all 0.25s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary); color: white; border-color: transparent;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+    @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+    .badge-role {
+      display: inline-block; padding: 3px 12px;
+      border-radius: var(--radius-pill); font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .badge-customer { background: rgba(99,102,241,0.15); color: #818CF8; }
+    .badge-seller   { background: rgba(16,185,129,0.15); color: #10B981; }
+    .badge-admin    { background: rgba(245,158,11,0.15); color: #F59E0B; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span>🚚 Free Shipping on Orders Above ₹999</span>
+        <span>🔄 Easy Returns</span>
+        <span>🎁 Daily Offers</span>
+        <span>📞 Customer Support</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="track-order.html">Track Order</a>
+        <a href="help-center.html">Help Center</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo-container">
+        <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+        <span class="logo-text text-gradient">QuickBasket</span>
+      </a>
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <select class="search-category-select">
+            <option>All</option><option>Electronics</option>
+            <option>Fashion</option><option>Home</option>
+          </select>
+          <input type="text" class="search-input" placeholder="Search premium products..." id="searchInput" autocomplete="off">
+          <button class="voice-search-btn" id="voiceSearchBtn" title="Voice Search"><i class="fas fa-microphone"></i></button>
+          <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="action-btn" id="darkModeToggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+        <a href="wishlist.html" class="action-btn" title="Wishlist"><i class="far fa-heart"></i><span class="badge" id="wishlistCount">0</span></a>
+        <a href="cart.html" class="action-btn" title="Cart"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a>
+        <div style="position: relative;">
+          <div class="user-action" id="userMenuBtn">
+            <div class="user-avatar" id="headerAvatar">?</div>
+            <div class="user-info"><span class="user-name" id="headerName">Account</span></div>
+            <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+          </div>
+          <div class="dropdown-menu profile-dropdown glass-panel" id="profileDropdown" style="display:none;position:absolute;top:100%;right:0;width:200px;z-index:1000;padding:10px;margin-top:10px;">
+            <ul>
+              <li><a href="profile.html"><i class="far fa-user"></i> Profile</a></li>
+              <li><a href="orders.html"><i class="fas fa-box"></i> Orders</a></li>
+              <hr style="margin:5px 0;border-top:1px solid var(--border-color);">
+              <li><a href="#" id="logoutBtn" style="color:var(--secondary);"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nav -->
+  <nav class="main-nav">
+    <div class="container nav-inner">
+      <a href="categories.html" class="all-categories-btn"><i class="fas fa-bars"></i> Shop by Category</a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="shop.html" class="nav-link">Shop</a></li>
+        <li><a href="categories.html" class="nav-link">Categories</a></li>
+        <li><a href="seller.html" class="nav-link">Become a Seller</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container section-padding">
+    <h2 class="section-title"><i class="far fa-user"></i> My Profile</h2>
+    <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">Manage personal details, settings, and security</p>
+
+    <div style="display: grid; grid-template-columns: 260px 1fr; gap: var(--spacing-xl); align-items: start;">
+
+      <!-- Left sidebar card -->
+      <div class="glass-panel" style="padding: var(--spacing-xl); border-radius: var(--radius-xl); text-align: center; border: var(--border-glass);">
+        <div class="profile-avatar" id="avatarCircle">?</div>
+        <h3 id="sidebarName" style="color: var(--text-main); margin-bottom: 6px;">Loading...</h3>
+        <div id="sidebarRole" style="margin-bottom: 8px;"></div>
+        <span style="font-size: 0.82rem; color: var(--text-muted);" id="sidebarEmail"></span>
+        <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Member since</span>
+          <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-main);" id="sidebarJoined">—</div>
+        </div>
+      </div>
+
+      <!-- Right panel with tabs -->
+      <div class="glass-panel" style="padding: var(--spacing-xl); border-radius: var(--radius-xl); border: var(--border-glass);">
+
+        <!-- Tabs -->
+        <div style="display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap;">
+          <button class="tab-btn active" onclick="switchTab('info', this)"><i class="fas fa-id-card"></i> Account Info</button>
+          <button class="tab-btn" onclick="switchTab('password', this)"><i class="fas fa-lock"></i> Change Password</button>
+        </div>
+
+        <!-- Tab: Account Info -->
+        <div class="tab-panel active" id="tab-info">
+          <form id="profileForm">
+            <div class="field-row">
+              <div>
+                <label class="form-label">Full Name</label>
+                <input type="text" id="fieldName" class="form-control" placeholder="Your full name" required>
+              </div>
+              <div>
+                <label class="form-label">Email Address</label>
+                <input type="email" id="fieldEmail" class="form-control" readonly
+                  style="cursor: not-allowed; opacity: 0.6;" title="Email cannot be changed">
+              </div>
+            </div>
+            <div style="margin-bottom: 24px;">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" id="fieldPhone" class="form-control" placeholder="e.g. +91 98765 43210">
+            </div>
+            <button type="submit" id="saveBtn" class="btn btn-primary" style="padding: 11px 28px; font-weight: 600;">
+              <i class="fas fa-save"></i> Save Changes
+            </button>
+          </form>
+        </div>
+
+        <!-- Tab: Change Password -->
+        <div class="tab-panel" id="tab-password">
+          <form id="passwordForm">
+            <div style="margin-bottom: 15px;">
+              <label class="form-label">Current Password</label>
+              <input type="password" id="currentPass" class="form-control" placeholder="Enter your current password" required>
+            </div>
+            <div class="field-row">
+              <div>
+                <label class="form-label">New Password</label>
+                <input type="password" id="newPass" class="form-control" placeholder="Min. 6 characters" required>
+              </div>
+              <div>
+                <label class="form-label">Confirm New Password</label>
+                <input type="password" id="confirmPass" class="form-control" placeholder="Repeat new password" required>
+              </div>
+            </div>
+            <div style="margin-bottom: 24px; background: rgba(99,102,241,0.08); border-radius: var(--radius-md); padding: 12px 15px; font-size: 0.85rem; color: var(--text-muted);">
+              <i class="fas fa-info-circle" style="color: var(--primary);"></i>
+              Password must be at least 6 characters long.
+            </div>
+            <button type="submit" id="passBtn" class="btn btn-primary" style="padding: 11px 28px; font-weight: 600;">
+              <i class="fas fa-lock"></i> Update Password
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="logo-container" style="margin-bottom: var(--spacing-lg);">
+            <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+            <span class="logo-text text-gradient" style="color: white;">QuickBasket</span>
+          </a>
+          <p>The premium destination for all your shopping needs.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="help-center.html">Help Center</a></li>
+            <li><a href="track-order.html">Track Order</a></li>
+            <li><a href="returns.html">Returns &amp; Refunds</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul class="footer-links">
+            <li><a href="profile.html">My Profile</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="seller.html">Become a Seller</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom" style="margin-top:30px;border-top:1px solid rgba(255,255,255,0.05);padding-top:20px;">
+        <p>&copy; 2026 QuickBasket Marketplace. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token) {
+      window.location.href = 'seller-login.html';
+    }
+
+    // ── Tab switcher ──────────────────────────────────────
+    function switchTab(name, btnEl) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    // ── Initials from name ────────────────────────────────
+    function getInitials(name) {
+      return (name || 'U').trim().split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+    }
+
+    // ── Populate UI ───────────────────────────────────────
+    function populateProfile(user) {
+      const initials = getInitials(user.name);
+      document.getElementById('avatarCircle').textContent   = initials;
+      document.getElementById('headerAvatar').textContent   = initials;
+      document.getElementById('headerName').textContent     = (user.name || '').split(' ')[0];
+
+      document.getElementById('sidebarName').textContent    = user.name || '';
+      document.getElementById('sidebarEmail').textContent   = user.email || '';
+      document.getElementById('sidebarJoined').textContent  =
+        new Date(user.createdAt).toLocaleDateString('en-IN', { year: 'numeric', month: 'long' });
+
+      const roleMap = { customer: 'badge-customer', seller: 'badge-seller', admin: 'badge-admin' };
+      document.getElementById('sidebarRole').innerHTML =
+        `<span class="badge-role ${roleMap[user.role] || 'badge-customer'}">${user.role || 'customer'}</span>`;
+
+      document.getElementById('fieldName').value  = user.name  || '';
+      document.getElementById('fieldEmail').value = user.email || '';
+      document.getElementById('fieldPhone').value = user.phone || '';
+    }
+
+    // ── Load profile from API ─────────────────────────────
+    async function loadProfile() {
+      try {
+        const res = await fetch(API_BASE + '/users/me', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (!res.ok) {
+          if (res.status === 401) { localStorage.removeItem('token'); window.location.href = 'seller-login.html'; }
+          throw new Error('Failed');
+        }
+        populateProfile(await res.json());
+      } catch (err) {
+        showToast('Could not load profile', 'error');
+      }
+    }
+
+    // ── Save name + phone ─────────────────────────────────
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name  = document.getElementById('fieldName').value.trim();
+      const phone = document.getElementById('fieldPhone').value.trim();
+      if (!name) { showToast('Name cannot be empty', 'error'); return; }
+
+      const btn = document.getElementById('saveBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+      try {
+        const res = await fetch(API_BASE + '/users/me', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+          body: JSON.stringify({ name, phone })
+        });
+        const data = await res.json();
+        if (!res.ok) { showToast(data.message || 'Update failed', 'error'); return; }
+
+        // Keep localStorage in sync
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data));
+
+        populateProfile(data);
+        syncHeaderUser();  // update header name/avatar immediately
+        showToast('Profile updated successfully! ✅', 'success');
+      } catch (err) {
+        showToast('Server connection failed', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+      }
+    });
+
+    // ── Change password ───────────────────────────────────
+    document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const currentPassword = document.getElementById('currentPass').value;
+      const newPassword     = document.getElementById('newPass').value;
+      const confirmPassword = document.getElementById('confirmPass').value;
+
+      if (newPassword !== confirmPassword) { showToast('New passwords do not match', 'error'); return; }
+      if (newPassword.length < 6)         { showToast('Password must be at least 6 characters', 'error'); return; }
+
+      const btn = document.getElementById('passBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+
+      try {
+        const res = await fetch(API_BASE + '/users/me/password', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+          body: JSON.stringify({ currentPassword, newPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) { showToast(data.message || 'Password update failed', 'error'); return; }
+
+        showToast('Password changed successfully! 🔒', 'success');
+        document.getElementById('passwordForm').reset();
+      } catch (err) {
+        showToast('Server connection failed', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-lock"></i> Update Password';
+      }
+    });
+
+    // ── Logout ────────────────────────────────────────────
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = '../index.html';
+      });
+    }
+
+    // ── Boot ──────────────────────────────────────────────
+    loadProfile();
+  </script>
+</body>
+</html>

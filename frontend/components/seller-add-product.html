@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Product | Seller Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .dashboard-nav {
+      display: flex;
+      gap: 15px;
+      margin-bottom: var(--spacing-xl);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+    .dashboard-nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    .dashboard-nav-link:hover, .dashboard-nav-link.active {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo-container">
+        <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+        <span class="logo-text text-gradient">QuickBasket</span>
+      </a>
+      <div class="header-actions">
+        <a href="seller-dashboard.html" class="btn btn-secondary" style="padding: 5px 12px; font-size: 0.8rem;"><i class="fas fa-chevron-left"></i> Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section-padding" style="min-height: 80vh;">
+    <h2 class="section-title">Add New Product Catalog</h2>
+    <p class="section-subtitle" style="margin-bottom: var(--spacing-lg);">List premium items on the marketplace</p>
+
+    <div class="dashboard-nav">
+      <a href="seller-dashboard.html" class="dashboard-nav-link"><i class="fas fa-chart-line"></i> Summary</a>
+      <a href="seller-products.html" class="dashboard-nav-link"><i class="fas fa-box"></i> My Products</a>
+      <a href="seller-add-product.html" class="dashboard-nav-link active"><i class="fas fa-plus"></i> Add Product</a>
+      <a href="seller-orders.html" class="dashboard-nav-link"><i class="fas fa-shopping-cart"></i> Orders</a>
+      <a href="seller-earnings.html" class="dashboard-nav-link"><i class="fas fa-wallet"></i> Earnings</a>
+    </div>
+
+    <div class="glass-panel" style="max-width: 800px; margin: 0 auto; padding: var(--spacing-2xl); border-radius: var(--radius-xl); border: var(--border-glass);">
+      <form id="addProductForm">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+          <div class="form-group">
+            <label class="form-label">Product Name</label>
+            <input type="text" id="name" required placeholder="E.g. Wireless Headset" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="category" required class="form-control">
+              <option value="Audio & Sound">Audio & Sound</option>
+              <option value="Wearables">Wearables</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Smart Home">Smart Home</option>
+              <option value="Cameras">Cameras</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+          <div class="form-group">
+            <label class="form-label">Price (₹)</label>
+            <input type="number" id="price" required placeholder="Selling price" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Discount Price (₹)</label>
+            <input type="number" id="discountPrice" placeholder="Original price (before discount)" class="form-control">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+          <div class="form-group">
+            <label class="form-label">Brand</label>
+            <input type="text" id="brand" required placeholder="E.g. Sony, Nike" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stock Quantity</label>
+            <input type="number" id="stock" required placeholder="Initial stock" class="form-control">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Product Cover Image URL</label>
+          <input type="url" id="image" required placeholder="https://images.unsplash.com/..." class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea id="description" required placeholder="Write detailed specification and overview..." class="form-control" style="min-height: 120px; resize: vertical;"></textarea>
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-bottom: var(--spacing-lg);">
+          <input type="checkbox" id="featured" style="width: 20px; height: 20px; cursor: pointer;">
+          <label for="featured" class="form-label" style="margin-bottom: 0; cursor: pointer;">Showcase as Featured Product</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-weight: 600;">Publish Product listing <i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token) {
+      window.location.href = 'seller-login.html';
+    }
+
+    // Check seller status before allowing product creation
+    async function checkSellerStatus() {
+      try {
+        const res = await fetch(API_BASE + '/sellers/dashboard', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (!res.ok) {
+          if (res.status === 401 || res.status === 403) {
+            localStorage.removeItem('token');
+            window.location.href = 'seller-login.html';
+          }
+          return;
+        }
+        const data = await res.json();
+        const status = data.seller?.status;
+
+        if (status !== 'approved') {
+          // Hide the form and show a pending notice
+          document.getElementById('addProductForm').style.display = 'none';
+
+          const notice = document.createElement('div');
+          notice.style.cssText = 'text-align:center; padding: 40px 20px;';
+          notice.innerHTML = `
+            <div style="font-size: 3.5rem; margin-bottom: 20px;">⏳</div>
+            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; color: var(--text-main);">
+              ${status === 'pending' ? 'Awaiting Admin Approval' : 'Account ' + status.charAt(0).toUpperCase() + status.slice(1)}
+            </h3>
+            <p style="color: var(--text-muted); max-width: 420px; margin: 0 auto 24px; line-height: 1.6;">
+              ${status === 'pending'
+                ? 'Your seller account is under review. You\'ll be able to list products once the admin approves your application.'
+                : 'Your seller account has been ' + status + '. Please contact support for more information.'}
+            </p>
+            <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(245,158,11,0.15); color: #F59E0B; border: 1px solid rgba(245,158,11,0.3); border-radius: var(--radius-pill); padding: 8px 18px; font-size: 0.9rem; font-weight: 600;">
+              <i class="fas fa-clock"></i>
+              Status: ${status.charAt(0).toUpperCase() + status.slice(1)}
+            </div>
+            <div style="margin-top: 28px;">
+              <a href="seller-dashboard.html" class="btn btn-primary" style="padding: 10px 24px;">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+              </a>
+            </div>
+          `;
+          document.getElementById('addProductForm').parentElement.appendChild(notice);
+        }
+      } catch (err) {
+        console.warn('Could not verify seller status:', err.message);
+      }
+    }
+
+    checkSellerStatus();
+
+    document.getElementById('addProductForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const category = document.getElementById('category').value;
+      const price = Number(document.getElementById('price').value);
+      const discountPrice = Number(document.getElementById('discountPrice').value) || null;
+      const brand = document.getElementById('brand').value;
+      const stock = Number(document.getElementById('stock').value);
+      const image = document.getElementById('image').value;
+      const description = document.getElementById('description').value;
+      const featured = document.getElementById('featured').checked;
+
+      try {
+        const response = await fetch(API_BASE + '/products', {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify({ name, category, price, discountPrice, brand, stock, image, description, featured })
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+          showToast('Product listed successfully!', 'success');
+          setTimeout(() => {
+            window.location.href = 'seller-products.html';
+          }, 1500);
+        } else {
+          showToast(data.message || 'Product creation failed', 'error');
+        }
+      } catch (err) {
+        showToast('Server connection failed', 'error');
+      }
+    });
+  </script>
+</body>
+</html>

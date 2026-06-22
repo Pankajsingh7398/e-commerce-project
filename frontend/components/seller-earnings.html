@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Earnings | Seller Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .dashboard-nav {
+      display: flex;
+      gap: 15px;
+      margin-bottom: var(--spacing-xl);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+    .dashboard-nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    .dashboard-nav-link:hover, .dashboard-nav-link.active {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo-container">
+        <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+        <span class="logo-text text-gradient">QuickBasket</span>
+      </a>
+      <div class="header-actions">
+        <a href="seller-dashboard.html" class="btn btn-secondary" style="padding: 5px 12px; font-size: 0.8rem;"><i class="fas fa-chevron-left"></i> Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section-padding" style="min-height: 80vh;">
+    <h2 class="section-title">Earnings & Commissions</h2>
+    <p class="section-subtitle" style="margin-bottom: var(--spacing-lg);">Track platform deductions and payouts</p>
+
+    <div class="dashboard-nav">
+      <a href="seller-dashboard.html" class="dashboard-nav-link"><i class="fas fa-chart-line"></i> Summary</a>
+      <a href="seller-products.html" class="dashboard-nav-link"><i class="fas fa-box"></i> My Products</a>
+      <a href="seller-add-product.html" class="dashboard-nav-link"><i class="fas fa-plus"></i> Add Product</a>
+      <a href="seller-orders.html" class="dashboard-nav-link"><i class="fas fa-shopping-cart"></i> Orders</a>
+      <a href="seller-earnings.html" class="dashboard-nav-link active"><i class="fas fa-wallet"></i> Earnings</a>
+    </div>
+
+    <!-- Metrics Row -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg); margin-bottom: var(--spacing-2xl);">
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); text-align: center; border: var(--border-glass);">
+        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">GROSS SALES</span>
+        <div style="font-size: 2.2rem; font-weight: 800; color: var(--text-main); margin-top: 5px;" id="grossSalesText">₹0</div>
+      </div>
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); text-align: center; border: var(--border-glass);">
+        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">COMMISSION CHARGED</span>
+        <div style="font-size: 2.2rem; font-weight: 800; color: var(--secondary); margin-top: 5px;" id="commissionText">₹0</div>
+      </div>
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); text-align: center; border: var(--border-glass);">
+        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">NET REVENUE</span>
+        <div style="font-size: 2.2rem; font-weight: 800; color: #10B981; margin-top: 5px;" id="netRevenueText">₹0</div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-xl); align-items: start;">
+      <!-- Payout Request -->
+      <div class="glass-panel" style="padding: var(--spacing-xl); border-radius: var(--radius-xl); border: var(--border-glass);">
+        <h3 style="font-size: 1.25rem; margin-bottom: 20px;">Request Payout/Withdrawal</h3>
+        <form id="payoutForm" onsubmit="event.preventDefault(); showToast('Withdrawal request submitted!', 'success');">
+          <div class="form-group">
+            <label class="form-label">Withdrawal Amount (₹)</label>
+            <input type="number" required placeholder="Enter amount to withdraw" class="form-control">
+          </div>
+          <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+            <label class="form-label">Payout Method</label>
+            <select class="form-control">
+              <option>Bank Account (Direct Transfer)</option>
+              <option>UPI ID</option>
+              <option>Business Wallet</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">Submit Request <i class="fas fa-hand-holding-usd"></i></button>
+        </form>
+      </div>
+
+      <!-- History -->
+      <div class="glass-panel" style="padding: var(--spacing-xl); border-radius: var(--radius-xl); border: var(--border-glass);">
+        <h3 style="font-size: 1.25rem; margin-bottom: 20px;">Withdrawal History</h3>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-muted);">
+                <th style="padding: 10px;">ID</th>
+                <th style="padding: 10px;">Amount</th>
+                <th style="padding: 10px;">Date</th>
+                <th style="padding: 10px;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td style="padding: 10px;">W-10023</td>
+                <td style="padding: 10px; font-weight: bold;">₹12,400</td>
+                <td style="padding: 10px;">21 Jun 2026</td>
+                <td style="padding: 10px;"><span style="color:#10B981; font-weight:600;">Paid</span></td>
+              </tr>
+              <tr>
+                <td style="padding: 10px;">W-10014</td>
+                <td style="padding: 10px; font-weight: bold;">₹5,000</td>
+                <td style="padding: 10px;">10 Jun 2026</td>
+                <td style="padding: 10px;"><span style="color:#10B981; font-weight:600;">Paid</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token) {
+      window.location.href = 'seller-login.html';
+    }
+
+    async function loadEarnings() {
+      try {
+        const response = await fetch(API_BASE + '/sellers/dashboard', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (!response.ok) throw new Error();
+        const data = await response.json();
+
+        document.getElementById('grossSalesText').textContent = '₹' + data.totalRevenue.toLocaleString('en-IN');
+        document.getElementById('commissionText').textContent = '₹' + data.platformCommission.toLocaleString('en-IN');
+        document.getElementById('netRevenueText').textContent = '₹' + data.netEarnings.toLocaleString('en-IN');
+
+      } catch (err) {
+        showToast('Failed to fetch revenue analytics', 'error');
+      }
+    }
+
+    window.onload = loadEarnings;
+  </script>
+</body>
+</html>

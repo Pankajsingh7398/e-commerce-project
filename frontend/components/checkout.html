@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | QuickBasket Premium Marketplace</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span>🚚 Free Shipping on Orders Above ₹999</span>
+        <span>🔄 Easy Returns</span>
+        <span>🎁 Daily Offers</span>
+        <span>📞 Customer Support</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="track-order.html">Track Order</a>
+        <a href="help-center.html">Help Center</a>
+        <div class="top-bar-socials" style="display: flex; gap: var(--spacing-sm); margin-left: var(--spacing-md);">
+          <a href="#" class="social-icon-top"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-github"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo-container">
+        <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+        <span class="logo-text text-gradient">QuickBasket</span>
+      </a>
+
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <select class="search-category-select">
+            <option>All</option>
+            <option>Electronics</option>
+            <option>Fashion</option>
+            <option>Home</option>
+          </select>
+          <input type="text" class="search-input" placeholder="Search premium products..." id="searchInput" autocomplete="off">
+          <button class="voice-search-btn" id="voiceSearchBtn" title="Voice Search"><i class="fas fa-microphone"></i></button>
+          <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="search-suggestions glass-panel" id="searchSuggestions" style="display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 1000; margin-top: 5px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+          <div class="suggestion-item" style="padding: 10px 15px; cursor: pointer; border-bottom: 1px solid var(--border-color);">iPhone 14 Pro Max</div>
+          <div class="suggestion-item" style="padding: 10px 15px; cursor: pointer; border-bottom: 1px solid var(--border-color);">Wireless Earbuds</div>
+          <div class="suggestion-item" style="padding: 10px 15px; cursor: pointer; border-bottom: 1px solid var(--border-color);">Running Shoes</div>
+          <div class="suggestion-item" style="padding: 10px 15px; cursor: pointer;">Mechanical Keyboard</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="action-btn" id="darkModeToggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+        <a href="compare.html" class="action-btn" title="Compare"><i class="fas fa-balance-scale"></i><span class="badge" id="compareCount">0</span></a>
+        <a href="wishlist.html" class="action-btn" title="Wishlist"><i class="far fa-heart"></i><span class="badge" id="wishlistCount">0</span></a>
+        <div style="position: relative;">
+          <button class="action-btn" id="notificationBtn" title="Notifications"><i class="far fa-bell"></i><span class="badge" id="notificationCount">3</span></button>
+          <div class="dropdown-menu notifications-dropdown glass-panel" id="notificationsDropdown" style="display: none; position: absolute; top: 100%; right: 0; width: 300px; z-index: 1000; padding: 10px; margin-top: 10px;">
+            <div style="font-weight: 600; padding-bottom: 5px; border-bottom: 1px solid var(--border-color);">Notifications</div>
+            <div style="padding: 8px 0; font-size: 0.85rem; border-bottom: 1px solid var(--border-color);">🔥 New 50% Off Offer Active!</div>
+            <div style="padding: 8px 0; font-size: 0.85rem;">📦 Order dispatched successfully!</div>
+          </div>
+        </div>
+        <a href="cart.html" class="action-btn" title="Cart"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a>
+        <div style="position: relative;">
+          <div class="user-action" id="userMenuBtn">
+            <div class="user-avatar">AJ</div>
+            <div class="user-info"><span class="user-name">Alex Johnson</span></div>
+            <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+          </div>
+          <div class="dropdown-menu profile-dropdown glass-panel" id="profileDropdown" style="display: none; position: absolute; top: 100%; right: 0; width: 200px; z-index: 1000; padding: 10px; margin-top: 10px;">
+            <ul>
+              <li><a href="profile.html"><i class="far fa-user"></i> Profile</a></li>
+              <li><a href="orders.html"><i class="fas fa-box"></i> Orders</a></li>
+              <li><a href="seller-dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+              <hr style="margin: 5px 0; border-top: 1px solid var(--border-color);">
+              <li><a href="#" id="logoutBtn" style="color: var(--secondary);"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Menu -->
+  <nav class="main-nav">
+    <div class="container nav-inner">
+      <a href="categories.html" class="all-categories-btn"><i class="fas fa-bars"></i> Shop by Category</a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="shop.html" class="nav-link">Shop</a></li>
+        <li><a href="categories.html" class="nav-link">Categories</a></li>
+        <li><a href="seller.html" class="nav-link">Become a Seller</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="container section-padding">
+    <h2 class="section-title"><i class="fas fa-credit-card"></i> Secure Checkout</h2>
+    <p class="section-subtitle" style="margin-bottom: var(--spacing-2xl);">Enter billing details and secure payment option</p>
+
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-xl); align-items: start;">
+      <div class="glass-panel" style="padding: var(--spacing-xl); border-radius: var(--radius-xl); border: var(--border-glass);">
+        <h3 style="margin-bottom: 15px; font-size: 1.25rem;">Shipping Information</h3>
+        <form onsubmit="event.preventDefault(); placeCheckoutOrder();">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+            <input type="text" id="shippingFirstName" placeholder="First Name" required class="form-control">
+            <input type="text" id="shippingLastName" placeholder="Last Name" required class="form-control">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+            <input type="email" id="shippingEmail" placeholder="Email Address" required class="form-control">
+            <input type="tel" id="shippingPhone" placeholder="Phone Number" required class="form-control">
+          </div>
+          <input type="text" id="shippingAddress" placeholder="Address Line 1" required class="form-control" style="margin-bottom: 15px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+            <input type="text" id="shippingCity" placeholder="City" required class="form-control">
+            <input type="text" id="shippingState" placeholder="State" required class="form-control">
+            <input type="text" id="shippingPincode" placeholder="Pincode" required class="form-control">
+          </div>
+
+          <h3 style="margin-top: 25px; margin-bottom: 15px; font-size: 1.25rem;">Payment Method</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+            <!-- UPI Option -->
+            <div class="payment-option-card" style="border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; transition: all 0.3s;">
+              <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 600;">
+                <input type="radio" name="payment" value="upi" checked onclick="togglePaymentSubpanel('upi-panel')">
+                <span>UPI Payment (GPay, PhonePe, Paytm, Navi)</span>
+              </label>
+              <div id="upi-panel" class="payment-subpanel" style="margin-top: 12px; padding-left: 24px; display: flex; flex-direction: column; gap: 10px;">
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Select your preferred UPI App:</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px;">
+                  <button type="button" class="upi-app-btn active" onclick="selectUpiApp(this, 'gpay')" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border: 1.5px solid var(--primary); border-radius: 6px; background: rgba(79,70,229,0.05); cursor: pointer; transition: all 0.2s;">
+                    <i class="fab fa-google-pay" style="font-size: 1.5rem; color: #4285F4;"></i>
+                    <span style="font-size: 0.75rem; font-weight: 600;">Google Pay</span>
+                  </button>
+                  <button type="button" class="upi-app-btn" onclick="selectUpiApp(this, 'phonepe')" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: transparent; cursor: pointer; transition: all 0.2s;">
+                    <i class="fas fa-mobile-alt" style="font-size: 1.5rem; color: #5f259f;"></i>
+                    <span style="font-size: 0.75rem; font-weight: 600;">PhonePe</span>
+                  </button>
+                  <button type="button" class="upi-app-btn" onclick="selectUpiApp(this, 'paytm')" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: transparent; cursor: pointer; transition: all 0.2s;">
+                    <i class="fas fa-wallet" style="font-size: 1.5rem; color: #00baf2;"></i>
+                    <span style="font-size: 0.75rem; font-weight: 600;">Paytm</span>
+                  </button>
+                  <button type="button" class="upi-app-btn" onclick="selectUpiApp(this, 'navi')" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: transparent; cursor: pointer; transition: all 0.2s;">
+                    <i class="fas fa-compass" style="font-size: 1.5rem; color: #00d09c;"></i>
+                    <span style="font-size: 0.75rem; font-weight: 600;">Navi UPI</span>
+                  </button>
+                </div>
+                <div style="margin-top: 5px;">
+                  <input type="text" id="upiIdInput" placeholder="Enter Google Pay UPI ID (e.g. name@okaxis)" class="form-control" style="font-size: 0.85rem; padding: 8px 12px; width: 100%;">
+                </div>
+              </div>
+            </div>
+
+            <!-- Cash on Delivery (COD) Options -->
+            <div class="payment-option-card" style="border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; transition: all 0.3s;">
+              <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 600;">
+                <input type="radio" name="payment" value="cod" onclick="togglePaymentSubpanel('cod-panel')">
+                <span>Cash on Delivery (COD)</span>
+              </label>
+              <div id="cod-panel" class="payment-subpanel" style="margin-top: 8px; padding-left: 24px; display: none;">
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0; display: flex; align-items: center; gap: 6px;">
+                  <i class="fas fa-info-circle" style="color: var(--primary);"></i> Pay with cash upon delivery of your products. Extra COD verification may apply.
+                </p>
+              </div>
+            </div>
+
+            <!-- Debit/Credit Card Options -->
+            <div class="payment-option-card" style="border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; transition: all 0.3s;">
+              <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 600;">
+                <input type="radio" name="payment" value="card" onclick="togglePaymentSubpanel('card-panel')">
+                <span>Debit/Credit Card</span>
+              </label>
+              <div id="card-panel" class="payment-subpanel" style="margin-top: 12px; padding-left: 24px; display: none; flex-direction: column; gap: 10px;">
+                <input type="text" placeholder="Card Number" class="form-control" style="font-size: 0.85rem; padding: 8px 12px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                  <input type="text" placeholder="MM/YY" class="form-control" style="font-size: 0.85rem; padding: 8px 12px;">
+                  <input type="password" placeholder="CVV" class="form-control" style="font-size: 0.85rem; padding: 8px 12px;">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" id="placeOrderBtn" class="btn btn-primary" style="width: 100%; font-size: 1rem; padding: 12px 20px;">
+            <i class="fas fa-lock"></i> Place Secure Order
+          </button>
+        </form>
+      </div>
+
+      <div class="glass-panel" style="padding: var(--spacing-lg); border-radius: var(--radius-xl); border: var(--border-glass);">
+        <h3 style="font-size: 1.25rem; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 15px;">Order Summary</h3>
+        <div id="checkoutSummaryList" style="max-height: 350px; overflow-y: auto; padding-right: 5px; margin-bottom: 15px;">
+          <!-- Cart/Product list items dynamically injected -->
+        </div>
+        <hr style="border-top: 1px solid var(--border-color); margin: 10px 0;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem; color: var(--text-muted);">
+          <span>Items Total:</span>
+          <span id="checkoutItemsTotal">₹0</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem; color: var(--text-muted);">
+          <span>Delivery Charge:</span>
+          <span style="color: #10B981; font-weight: 600;">FREE</span>
+        </div>
+        <hr style="border-top: 1px solid var(--border-color); margin: 10px 0;">
+        <div style="display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; color: var(--text-main);">
+          <span>Grand Total:</span>
+          <span id="checkoutGrandTotal" style="color: var(--primary);">₹0</span>
+        </div>
+      </div>
+    </div>
+  </main>  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="logo-container" style="margin-bottom: var(--spacing-lg);">
+            <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+            <span class="logo-text text-gradient" style="color: white;">QuickBasket</span>
+          </a>
+          <p>The premium destination for all your shopping needs.</p>
+          <div class="social-links" style="display: flex; gap: 10px; margin-top: 15px;">
+            <a href="#" class="social-btn"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="help-center.html">Help Center</a></li>
+            <li><a href="track-order.html">Track Order</a></li>
+            <li><a href="returns.html">Returns & Refunds</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul class="footer-links">
+            <li><a href="profile.html">My Profile</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="seller.html">Become a Seller</a></li>
+            <li><a href="seller-dashboard.html">Seller Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom" style="margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; display: flex; justify-content: space-between;">
+        <p>&copy; 2026 QuickBasket Marketplace. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script>
+    // Local PRODUCTS fallback mapping for static cards
+    const MOCK_PRODUCTS = {
+      fs1: { id: 'fs1', title: 'Sony WH-1000XM4 Wireless Noise Cancelling Headphones', price: 18990, img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      fs2: { id: 'fs2', title: 'Polaroid Instant Vintage Camera with Flash', price: 4499, img: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      fs3: { id: 'fs3', title: 'Nike Air Max 270 React Running Shoes', price: 12500, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      fs4: { id: 'fs4', title: 'Apple Watch Series 8 GPS + Cellular', price: 34900, img: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      r1:  { id: 'r1',  title: 'Premium Wireless Earbuds Pro Active ANC', price: 2499, img: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      r2:  { id: 'r2',  title: 'Mechanical Backlit Gaming Keyboard (Brown Switches)', price: 4999, img: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      r3:  { id: 'r3',  title: 'Handcrafted Genuine Leather Bi-fold Wallet', price: 1299, img: 'https://images.unsplash.com/photo-1627124718515-47f9931b3997?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      r4:  { id: 'r4',  title: 'Programmable Drip Coffee Maker & Espresso Center', price: 7490, img: 'https://images.unsplash.com/photo-1517256064527-09c53b2d0c6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      b1:  { id: 'b1',  title: 'Fitness Tracker Band with 24/7 Heart Rate', price: 2999, img: 'https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      b2:  { id: 'b2',  title: 'Multiport USB-C Hub 8-in-1 Adapter', price: 1499, img: 'https://images.unsplash.com/photo-1468495244123-6c6c332eeece?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      b3:  { id: 'b3',  title: 'Ergonomic Office Chair with High Back Mesh Support', price: 15900, img: 'https://images.unsplash.com/photo-1505797149-43b0069ec26b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      b4:  { id: 'b4',  title: 'Vacuum Insulated Stainless Steel Water Bottle', price: 999, img: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      n1:  { id: 'n1',  title: 'Ultra Wireless RGB Gaming Mouse (16k DPI)', price: 3999, img: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      n2:  { id: 'n2',  title: 'WiFi RGB Smart Table Lamp (Alexa & Google Support)', price: 3499, img: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      n3:  { id: 'n3',  title: 'Waterproof Anti-Theft Travel Backpack', price: 2499, img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+      n4:  { id: 'n4',  title: 'Essential Oils Ultrasonic Mist Diffuser', price: 1899, img: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' }
+    };
+
+    // Helper to toggle active payment subpanels
+    window.togglePaymentSubpanel = function(panelId) {
+      document.querySelectorAll('.payment-subpanel').forEach(panel => {
+        panel.style.display = 'none';
+      });
+      const target = document.getElementById(panelId);
+      if (target) {
+        if (panelId === 'upi-panel' || panelId === 'card-panel') {
+          target.style.display = 'flex';
+        } else {
+          target.style.display = 'block';
+        }
+      }
+    };
+
+    // Helper to select UPI app
+    window.selectUpiApp = function(btn, appName) {
+      document.querySelectorAll('.upi-app-btn').forEach(b => {
+        b.classList.remove('active');
+        b.style.border = '1px solid var(--border-color)';
+        b.style.background = 'transparent';
+      });
+      btn.classList.add('active');
+      btn.style.border = '1.5px solid var(--primary)';
+      btn.style.background = 'rgba(79,70,229,0.05)';
+
+      const upiIdInput = document.getElementById('upiIdInput');
+      if (upiIdInput) {
+        if (appName === 'gpay') upiIdInput.placeholder = 'Enter Google Pay UPI ID (e.g. name@okaxis)';
+        else if (appName === 'phonepe') upiIdInput.placeholder = 'Enter PhonePe UPI ID (e.g. name@ybl)';
+        else if (appName === 'paytm') upiIdInput.placeholder = 'Enter Paytm UPI ID (e.g. name@paytm)';
+        else if (appName === 'navi') upiIdInput.placeholder = 'Enter Navi UPI ID (e.g. name@navi)';
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const buyNowId = params.get('buyNow');
+      const token = localStorage.getItem('token');
+      const userStr = localStorage.getItem('user');
+
+      // Autofill user info if logged in
+      if (userStr) {
+        try {
+          const user = JSON.parse(userStr);
+          if (user) {
+            const nameParts = (user.name || '').split(' ');
+            document.getElementById('shippingFirstName').value = nameParts[0] || '';
+            document.getElementById('shippingLastName').value = nameParts.slice(1).join(' ') || '';
+            document.getElementById('shippingEmail').value = user.email || '';
+            document.getElementById('shippingPhone').value = user.phone || '';
+          }
+        } catch (e) {
+          console.warn('Failed to parse user details for autofill', e);
+        }
+      }
+
+      let checkoutItems = [];
+      let checkoutTotal = 0;
+      let finalCartId = '';
+
+      if (buyNowId) {
+        // Single product checkout
+        let prod = MOCK_PRODUCTS[buyNowId];
+        if (!prod) {
+          try {
+            const bp = await apiFetch('/products/' + buyNowId);
+            if (bp) {
+              prod = {
+                id: bp.id,
+                title: bp.name,
+                price: bp.price,
+                img: bp.image || 'https://images.unsplash.com/photo-1598327105666-5b89351aff97'
+              };
+            }
+          } catch (e) {
+            console.error('Failed to load buyNow product', e);
+          }
+        }
+
+        if (prod) {
+          checkoutItems = [{
+            id: prod.id,
+            name: prod.title,
+            price: prod.price,
+            img: prod.img,
+            quantity: 1
+          }];
+          checkoutTotal = prod.price;
+        }
+      } else {
+        // Cart checkout
+        const cartId = localStorage.getItem('cartId');
+        if (cartId) {
+          finalCartId = cartId;
+          try {
+            const cart = await apiFetch('/cart?cartId=' + cartId);
+            if (cart && cart.items && cart.items.length) {
+              checkoutItems = cart.items;
+              checkoutTotal = cart.totalPrice;
+            }
+          } catch (e) {
+            console.error('Failed to load cart', e);
+          }
+        }
+      }
+
+      // Render Order Summary
+      const summaryList = document.getElementById('checkoutSummaryList');
+      const grandTotalEl = document.getElementById('checkoutGrandTotal');
+      const itemsTotalEl = document.getElementById('checkoutItemsTotal');
+
+      if (summaryList && checkoutItems.length) {
+        summaryList.innerHTML = checkoutItems.map(item => `
+          <div style="display: flex; gap: 12px; margin-bottom: 12px; align-items: center;">
+            <img src="${item.img}" style="width: 48px; height: 48px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border-color);" alt="${item.name}">
+            <div style="flex: 1;">
+              <h4 style="font-size: 0.85rem; font-weight: 600; margin: 0; line-height: 1.3; color: var(--text-main);">${item.name}</h4>
+              <span style="font-size: 0.75rem; color: var(--text-muted);">Qty: ${item.quantity} × ₹${item.price.toLocaleString('en-IN')}</span>
+            </div>
+            <span style="font-weight: 700; font-size: 0.88rem; color: var(--text-main);">₹${(item.price * item.quantity).toLocaleString('en-IN')}</span>
+          </div>
+        `).join('');
+
+        itemsTotalEl.textContent = '₹' + checkoutTotal.toLocaleString('en-IN');
+        grandTotalEl.textContent = '₹' + checkoutTotal.toLocaleString('en-IN');
+      } else {
+        if (summaryList) {
+          summaryList.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">Your cart is empty.</p>`;
+        }
+      }
+
+      // Place Order Handler
+      window.placeCheckoutOrder = async function() {
+        if (!checkoutItems.length) {
+          showToast('No items to checkout!', 'error');
+          return;
+        }
+
+        const firstName = document.getElementById('shippingFirstName').value.trim();
+        const lastName = document.getElementById('shippingLastName').value.trim();
+        const email = document.getElementById('shippingEmail').value.trim();
+        const phone = document.getElementById('shippingPhone').value.trim();
+        const addressLine = document.getElementById('shippingAddress').value.trim();
+        const city = document.getElementById('shippingCity').value.trim();
+        const state = document.getElementById('shippingState').value.trim();
+        const pincode = document.getElementById('shippingPincode').value.trim();
+
+        if (!firstName || !lastName || !email || !phone || !addressLine || !city || !state || pincode.length !== 6) {
+          showToast('Please fill all shipping fields correctly (6-digit pincode)!', 'error');
+          return;
+        }
+
+        const address = `${addressLine}, ${city}, ${state} - ${pincode}`;
+        const customerName = `${firstName} ${lastName}`;
+
+        // Get selected payment method
+        const paymentRadio = document.querySelector('input[name="payment"]:checked');
+        const paymentMethod = paymentRadio ? paymentRadio.value : 'cod';
+
+        let selectedUpiId = '';
+        if (paymentMethod === 'upi') {
+          selectedUpiId = document.getElementById('upiIdInput').value.trim();
+          if (!selectedUpiId) {
+            showToast('Please enter your UPI ID!', 'error');
+            return;
+          }
+        }
+
+        const submitBtn = document.getElementById('placeOrderBtn');
+        const originalBtnText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Processing Order...`;
+
+        try {
+          let cartIdToUse = finalCartId;
+
+          // If buyNow, we must first add the item to a temporary cart in the backend
+          if (buyNowId) {
+            const tempCartId = 'temp_cart_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
+            const item = checkoutItems[0];
+            const addRes = await fetch(API_BASE + '/cart/add', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                cartId: tempCartId,
+                id: item.id,
+                name: item.name,
+                price: item.price,
+                img: item.img,
+                quantity: 1
+              })
+            });
+            if (!addRes.ok) throw new Error('Failed to create buy-now cart session.');
+            cartIdToUse = tempCartId;
+          }
+
+          // Place order on backend
+          const headers = { 'Content-Type': 'application/json' };
+          if (token) {
+            headers['Authorization'] = 'Bearer ' + token;
+          }
+
+          const orderPayload = {
+            customerName,
+            email,
+            phone,
+            address,
+            cartId: cartIdToUse,
+            totalPrice: checkoutTotal
+          };
+
+          const orderRes = await fetch(API_BASE + '/orders', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(orderPayload)
+          });
+
+          const orderData = await orderRes.json();
+          if (!orderRes.ok) {
+            throw new Error(orderData.message || 'Failed to place order.');
+          }
+
+          showToast('Order Placed Successfully! 🎉', 'success');
+
+          // If it was regular checkout, reset local cart total badge
+          if (!buyNowId) {
+            const cartCountEl = document.getElementById('cartCount');
+            if (cartCountEl) cartCountEl.textContent = '0';
+          }
+
+          setTimeout(() => {
+            window.location.href = 'orders.html';
+          }, 2000);
+
+        } catch (err) {
+          console.error(err);
+          showToast(err.message || 'Server Error placing order', 'error');
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnText;
+        }
+      };
+    });
+  </script>
+</body>
+</html>

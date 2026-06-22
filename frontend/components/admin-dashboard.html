@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | QuickBasket Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Main Header -->
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo-container">
+        <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+        <span class="logo-text text-gradient">QuickBasket</span>
+      </a>
+      <div class="header-actions">
+        <span style="font-weight: bold; color: var(--secondary);">PLATFORM ADMIN</span>
+        <button class="btn btn-secondary" onclick="logout()" style="padding: 5px 12px; font-size: 0.8rem;">Logout <i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section-padding" style="min-height: 80vh;">
+    <h2 class="section-title">Platform Administration Control Panel</h2>
+    <p class="section-subtitle" style="margin-bottom: var(--spacing-lg);">Approve sellers, configure commission cuts, and check marketplace metrics</p>
+
+    <!-- Metrics Row -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-lg); margin-bottom: var(--spacing-2xl);">
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); text-align: center; border: var(--border-glass);">
+        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">PLATFORM REVENUE (COMMISSIONS)</span>
+        <div style="font-size: 2rem; font-weight: 800; color: var(--primary); margin-top: 5px;" id="adminRevenue">₹0</div>
+      </div>
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); text-align: center; border: var(--border-glass);">
+        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">TOTAL CUSTOMERS</span>
+        <div style="font-size: 2rem; font-weight: 800; color: var(--text-main); margin-top: 5px;" id="adminCustomers">0</div>
+      </div>
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); text-align: center; border: var(--border-glass);">
+        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">TOTAL SELLERS</span>
+        <div style="font-size: 2rem; font-weight: 800; color: #10B981; margin-top: 5px;" id="adminSellers">0</div>
+      </div>
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); text-align: center; border: var(--border-glass);">
+        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">TOTAL PRODUCTS</span>
+        <div style="font-size: 2rem; font-weight: 800; color: var(--accent); margin-top: 5px;" id="adminProducts">0</div>
+      </div>
+    </div>
+
+    <!-- Management Panels -->
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-xl); align-items: start; margin-bottom: var(--spacing-2xl);">
+      
+      <!-- Sellers Approval Table -->
+      <div class="glass-panel" style="padding: var(--spacing-xl); border-radius: var(--radius-xl); border: var(--border-glass);">
+        <h3 style="font-size: 1.25rem; margin-bottom: 20px;">Sellers & Registration Applications</h3>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-muted);">
+                <th style="padding: 10px;">Store Name</th>
+                <th style="padding: 10px;">Owner/Email</th>
+                <th style="padding: 10px;">Commission</th>
+                <th style="padding: 10px;">Status</th>
+                <th style="padding: 10px; text-align: center;">Controls</th>
+              </tr>
+            </thead>
+            <tbody id="sellersTableBody">
+              <tr>
+                <td colspan="5" style="padding: 15px; text-align: center; color: var(--text-muted);">Loading registered sellers...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Categories & Activity -->
+      <div class="glass-panel" style="padding: var(--spacing-lg); border-radius: var(--radius-xl); border: var(--border-glass);">
+        <h3 style="font-size: 1.25rem; margin-bottom: 15px;">Active Product Categories</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px;" id="topCategoriesList">
+          <span style="color: var(--text-muted); font-size: 0.9rem;">Loading...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Orders -->
+    <div class="glass-panel" style="padding: var(--spacing-xl); border-radius: var(--radius-xl); border: var(--border-glass);">
+      <h3 style="font-size: 1.25rem; margin-bottom: 20px;">Recent Platform Transactions</h3>
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-muted);">
+              <th style="padding: 10px;">Order ID</th>
+              <th style="padding: 10px;">Customer</th>
+              <th style="padding: 10px;">Items Cost</th>
+              <th style="padding: 10px;">Admin Commission</th>
+              <th style="padding: 10px;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="adminRecentOrders">
+            <tr>
+              <td colspan="5" style="padding: 15px; text-align: center; color: var(--text-muted);">Loading transactions...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token) {
+      window.location.href = 'seller-login.html';
+    }
+
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = 'seller-login.html';
+    }
+
+    async function loadAdminData() {
+      try {
+        // Fetch dashboard statistics
+        const statsRes = await fetch(API_BASE + '/admin/dashboard', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (!statsRes.ok) {
+          if (statsRes.status === 401 || statsRes.status === 403) logout();
+          throw new Error();
+        }
+        const statsData = await statsRes.json();
+
+        document.getElementById('adminRevenue').textContent = '₹' + statsData.platformRevenue.toLocaleString('en-IN');
+        document.getElementById('adminCustomers').textContent = statsData.totalCustomers;
+        document.getElementById('adminSellers').textContent = statsData.totalSellers;
+        document.getElementById('adminProducts').textContent = statsData.totalProducts;
+
+        // Render Recent Orders
+        const recentOrdersEl = document.getElementById('adminRecentOrders');
+        recentOrdersEl.innerHTML = '';
+        if (statsData.recentOrders.length === 0) {
+          recentOrdersEl.innerHTML = '<tr><td colspan="5" style="padding:15px; text-align:center; color:var(--text-muted);">No orders placed yet.</td></tr>';
+        } else {
+          statsData.recentOrders.forEach(o => {
+            const tr = document.createElement('tr');
+            tr.style.borderBottom = '1px solid var(--border-color)';
+            tr.innerHTML = `
+              <td style="padding:12px;"><strong>${o.id}</strong></td>
+              <td style="padding:12px;">${o.customerName}</td>
+              <td style="padding:12px;">₹${o.totalPrice.toLocaleString('en-IN')}</td>
+              <td style="padding:12px; color:#10B981; font-weight:bold;">₹${(o.commission || 0).toLocaleString('en-IN')}</td>
+              <td style="padding:12px;">${o.status}</td>
+            `;
+            recentOrdersEl.appendChild(tr);
+          });
+        }
+
+        // Render categories
+        const catEl = document.getElementById('topCategoriesList');
+        catEl.innerHTML = '';
+        if (statsData.topCategories.length === 0) {
+          catEl.innerHTML = '<span style="color:var(--text-muted);">No catalog items.</span>';
+        } else {
+          statsData.topCategories.forEach(c => {
+            const div = document.createElement('div');
+            div.style.display = 'flex';
+            div.style.justify = 'space-between';
+            div.innerHTML = `
+              <span>${c.name}</span>
+              <strong style="color:var(--secondary);">${c.count} items</strong>
+            `;
+            catEl.appendChild(div);
+          });
+        }
+
+        // Fetch and render sellers list
+        const sellersRes = await fetch(API_BASE + '/admin/sellers', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const sellers = await sellersRes.json();
+        renderSellers(sellers);
+
+      } catch (err) {
+        showToast('Error loading platform metrics', 'error');
+      }
+    }
+
+    function renderSellers(sellers) {
+      const tbody = document.getElementById('sellersTableBody');
+      tbody.innerHTML = '';
+
+      if (sellers.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color:var(--text-muted);">No sellers registered.</td></tr>';
+        return;
+      }
+
+      sellers.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.style.borderBottom = '1px solid var(--border-color)';
+        
+        let statusBadge = '';
+        if (s.status === 'pending') {
+          statusBadge = `<span style="color:#F59E0B; font-weight:bold;">Pending</span>`;
+        } else if (s.status === 'approved') {
+          statusBadge = `<span style="color:#10B981; font-weight:bold;">Approved</span>`;
+        } else {
+          statusBadge = `<span style="color:#EF4444; font-weight:bold;">${s.status.toUpperCase()}</span>`;
+        }
+
+        tr.innerHTML = `
+          <td style="padding:12px;"><strong>${s.storeName}</strong></td>
+          <td style="padding:12px;">${s.user ? s.user.name : 'Unknown'}<br><span style="color:var(--text-muted); font-size:0.8rem;">${s.businessEmail}</span></td>
+          <td style="padding:12px;">
+            <input type="number" value="${s.commissionRate}" style="width:50px; padding:3px; text-align:center; background:transparent; border:1px solid var(--border-color); color:white; border-radius:4px;" onchange="updateCommission('${s._id}', this.value)"> %
+          </td>
+          <td style="padding:12px;">${statusBadge}</td>
+          <td style="padding:12px; text-align:center; display:flex; gap:5px; justify-content:center;">
+            ${s.status === 'pending' ? `
+              <button class="btn btn-primary" style="padding:4px 8px; font-size:0.75rem;" onclick="updateSellerStatus('${s._id}', 'approved')"><i class="fas fa-check"></i> Approve</button>
+              <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.75rem; background:rgba(239,68,68,0.2); color:#EF4444;" onclick="updateSellerStatus('${s._id}', 'rejected')">Reject</button>
+            ` : s.status === 'approved' ? `
+              <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.75rem; background:rgba(239,68,68,0.2); color:#EF4444;" onclick="updateSellerStatus('${s._id}', 'blocked')">Block</button>
+            ` : `
+              <button class="btn btn-primary" style="padding:4px 8px; font-size:0.75rem;" onclick="updateSellerStatus('${s._id}', 'approved')">Unblock</button>
+            `}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function updateSellerStatus(id, status) {
+      try {
+        const response = await fetch(API_BASE + '/admin/sellers/' + id, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify({ status })
+        });
+        if (response.ok) {
+          showToast('Seller status updated to ' + status, 'success');
+          loadAdminData();
+        } else {
+          showToast('Failed to update status', 'error');
+        }
+      } catch (err) {
+        showToast('Error connecting to server', 'error');
+      }
+    }
+
+    async function updateCommission(id, rate) {
+      try {
+        const response = await fetch(API_BASE + '/admin/sellers/' + id, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify({ commissionRate: Number(rate) })
+        });
+        if (response.ok) {
+          showToast('Platform commission rate updated', 'success');
+        } else {
+          showToast('Failed to update commission rate', 'error');
+        }
+      } catch (err) {
+        showToast('Error connecting to server', 'error');
+      }
+    }
+
+    window.onload = loadAdminData;
+  </script>
+</body>
+</html>

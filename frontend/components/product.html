@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | QuickBasket Premium Marketplace</title>
+  <meta name="description" content="View product details, specifications, reviews and offers on QuickBasket.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* ── Product Page Styles ── */
+    .pd-breadcrumb {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pd-breadcrumb a { color: var(--primary); text-decoration: none; }
+    .pd-breadcrumb a:hover { text-decoration: underline; }
+    .pd-breadcrumb span { color: var(--text-light); }
+
+    /* Layout */
+    .pd-layout {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media(max-width:900px) { .pd-layout { grid-template-columns:1fr; } }
+
+    /* Gallery */
+    .pd-gallery { position: sticky; top: 80px; }
+    .pd-main-img-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 380px;
+    }
+    .pd-main-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+      cursor: zoom-in;
+    }
+    .pd-main-img-wrap:hover img { transform: scale(1.06); }
+    .pd-thumbnails {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .pd-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-color);
+      overflow: hidden;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.2s;
+    }
+    .pd-thumb.active, .pd-thumb:hover { border-color: var(--primary); }
+    .pd-thumb img { width:100%; height:100%; object-fit:cover; }
+
+    /* Gallery action bar */
+    .pd-gallery-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .pd-gallery-actions button {
+      flex: 1;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--surface-color);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s;
+    }
+    .pd-gallery-actions button:hover { border-color: var(--primary); color: var(--primary); }
+    .pd-gallery-actions button.wishlist-active { color: #EF4444; border-color: #EF4444; }
+
+    /* Right Panel */
+    .pd-info { display: flex; flex-direction: column; gap: 14px; }
+
+    .pd-brand-tag {
+      display: inline-block;
+      background: rgba(79,70,229,0.1);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .pd-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    /* Rating */
+    .pd-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pd-rating-badge {
+      background: #256F52;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pd-rating-count { color: var(--text-muted); font-size: 0.85rem; }
+    .pd-verified { color: #10B981; font-size: 0.8rem; font-weight: 600; }
+
+    /* Price */
+    .pd-price-block { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .pd-current-price { font-size: 2rem; font-weight: 800; color: var(--text-main); }
+    .pd-old-price { font-size: 1rem; text-decoration: line-through; color: var(--text-light); }
+    .pd-discount { font-size: 1rem; font-weight: 700; color: #10B981; }
+
+    /* Stock */
+    .pd-stock { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; }
+    .pd-stock.in { color: #10B981; }
+    .pd-stock.few { color: #F59E0B; }
+    .pd-stock.out { color: #EF4444; }
+
+    /* Offers Box */
+    .pd-offers {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .pd-offers h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; }
+    .pd-offer-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .pd-offer-item:last-child { margin-bottom: 0; }
+    .pd-offer-item i { color: var(--primary); margin-top: 2px; flex-shrink: 0; }
+    .pd-offer-item b { color: var(--text-main); }
+
+    /* Variants */
+    .pd-variants h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 8px; }
+    .pd-variant-options { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pd-variant-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--surface-color);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.2s;
+    }
+    .pd-variant-btn.active, .pd-variant-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(79,70,229,0.07);
+    }
+    .pd-color-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .pd-color-dot.active, .pd-color-dot:hover { border-color: var(--primary); transform: scale(1.15); }
+
+    /* Delivery Checker */
+    .pd-delivery {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .pd-delivery h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 10px; }
+    .pd-delivery-input-row { display: flex; gap: 8px; }
+    .pd-delivery input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      background: var(--bg-color);
+      color: var(--text-main);
+      outline: none;
+    }
+    .pd-delivery input:focus { border-color: var(--primary); }
+    .pd-delivery-result { font-size: 0.82rem; margin-top: 8px; font-weight: 500; }
+
+    /* Seller */
+    .pd-seller { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+    .pd-seller strong { color: var(--primary); }
+
+    /* CTA Buttons */
+    .pd-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .pd-cta .btn { flex: 1; min-width: 150px; padding: 13px 20px; font-size: 0.95rem; font-weight: 700; text-align: center; }
+    .btn-add-cart { background: #FF9F00; color: #fff; border: none; border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s; }
+    .btn-add-cart:hover { background: #E88E00; transform: translateY(-1px); }
+    .btn-buy-now { background: var(--gradient-primary); color: #fff; border: none; border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 7px; }
+    .btn-buy-now:hover { transform: translateY(-1px); box-shadow: var(--shadow-glow); }
+
+    /* Divider */
+    .pd-divider { border: none; border-top: 1px solid var(--border-color); margin: 4px 0; }
+
+    /* Tabs */
+    .pd-tabs { margin-top: 32px; }
+    .pd-tab-nav {
+      display: flex;
+      border-bottom: 2px solid var(--border-color);
+      gap: 0;
+      overflow-x: auto;
+    }
+    .pd-tab-btn {
+      padding: 10px 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .pd-tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .pd-tab-content { display: none; padding: 20px 0; }
+    .pd-tab-content.active { display: block; }
+
+    /* Specs Table */
+    .pd-specs-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .pd-specs-table tr:nth-child(even) { background: rgba(79,70,229,0.03); }
+    .pd-specs-table td { padding: 10px 14px; border-bottom: 1px solid var(--border-color); }
+    .pd-specs-table td:first-child { color: var(--text-muted); font-weight: 600; width: 35%; }
+
+    /* Reviews */
+    .pd-reviews-summary { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .pd-avg-score { text-align: center; }
+    .pd-avg-score .score { font-size: 3.5rem; font-weight: 800; color: var(--text-main); }
+    .pd-avg-score .out-of { font-size: 0.8rem; color: var(--text-muted); }
+    .pd-rating-bars { flex: 1; min-width: 200px; }
+    .pd-bar-row { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 5px; }
+    .pd-bar-track { flex: 1; height: 6px; background: var(--border-color); border-radius: 3px; overflow: hidden; }
+    .pd-bar-fill { height: 100%; border-radius: 3px; background: var(--gradient-primary); }
+    .pd-review-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .pd-review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .pd-review-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .pd-review-meta { flex: 1; }
+    .pd-review-name { font-weight: 700; font-size: 0.88rem; }
+    .pd-review-date { font-size: 0.75rem; color: var(--text-muted); }
+    .pd-review-stars { color: #F59E0B; font-size: 0.8rem; }
+    .pd-certified { font-size: 0.72rem; color: #10B981; font-weight: 600; }
+    .pd-review-text { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+    .pd-review-likes { font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; display: flex; gap: 14px; }
+
+    /* Related Products */
+    .pd-related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .pd-related-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+    .pd-related-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .pd-related-card img { width: 100%; height: 130px; object-fit: cover; }
+    .pd-related-card-body { padding: 10px; }
+    .pd-related-card-title { font-size: 0.82rem; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+    .pd-related-card-price { font-size: 0.88rem; font-weight: 700; color: var(--primary); }
+
+    /* Not Found */
+    .pd-not-found { text-align: center; padding: 80px 20px; }
+    .pd-not-found i { font-size: 4rem; color: var(--text-light); margin-bottom: 16px; }
+    .pd-not-found h2 { font-size: 1.5rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span>🚚 Free Shipping on Orders Above ₹999</span>
+        <span>🔄 Easy Returns</span>
+        <span>🎁 Daily Offers</span>
+        <span>📞 Customer Support</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="track-order.html">Track Order</a>
+        <a href="help-center.html">Help Center</a>
+        <div class="top-bar-socials" style="display:flex;gap:var(--spacing-sm);margin-left:var(--spacing-md);">
+          <a href="#" class="social-icon-top"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon-top"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo-container">
+        <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+        <span class="logo-text text-gradient">QuickBasket</span>
+      </a>
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <select class="search-category-select">
+            <option>All</option><option>Electronics</option><option>Fashion</option><option>Home</option>
+          </select>
+          <input type="text" class="search-input" placeholder="Search premium products..." id="searchInput" autocomplete="off">
+          <button class="voice-search-btn" id="voiceSearchBtn"><i class="fas fa-microphone"></i></button>
+          <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="search-suggestions glass-panel" id="searchSuggestions" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:1000;margin-top:5px;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);">
+          <div class="suggestion-item" style="padding:10px 15px;cursor:pointer;border-bottom:1px solid var(--border-color);">iPhone 14 Pro Max</div>
+          <div class="suggestion-item" style="padding:10px 15px;cursor:pointer;border-bottom:1px solid var(--border-color);">Wireless Earbuds</div>
+          <div class="suggestion-item" style="padding:10px 15px;cursor:pointer;border-bottom:1px solid var(--border-color);">Running Shoes</div>
+          <div class="suggestion-item" style="padding:10px 15px;cursor:pointer;">Mechanical Keyboard</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="action-btn" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+        <a href="compare.html" class="action-btn"><i class="fas fa-balance-scale"></i><span class="badge" id="compareCount">0</span></a>
+        <a href="wishlist.html" class="action-btn"><i class="far fa-heart"></i><span class="badge" id="wishlistCount">0</span></a>
+        <a href="cart.html" class="action-btn"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a>
+        <div style="position:relative;">
+          <div class="user-action" id="userMenuBtn">
+            <div class="user-avatar">AJ</div>
+            <div class="user-info"><span class="user-name">Alex Johnson</span></div>
+            <i class="fas fa-chevron-down" style="font-size:0.75rem;"></i>
+          </div>
+          <div class="dropdown-menu profile-dropdown glass-panel" id="profileDropdown" style="display:none;position:absolute;top:100%;right:0;width:200px;z-index:1000;padding:10px;margin-top:10px;">
+            <ul>
+              <li><a href="profile.html"><i class="far fa-user"></i> Profile</a></li>
+              <li><a href="orders.html"><i class="fas fa-box"></i> Orders</a></li>
+              <li><a href="seller-dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+              <hr style="margin:5px 0;border-top:1px solid var(--border-color);">
+              <li><a href="#" style="color:var(--secondary);"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nav -->
+  <nav class="main-nav">
+    <div class="container nav-inner">
+      <a href="categories.html" class="all-categories-btn"><i class="fas fa-bars"></i> Shop by Category</a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="shop.html" class="nav-link">Shop</a></li>
+        <li><a href="categories.html" class="nav-link">Categories</a></li>
+        <li><a href="seller.html" class="nav-link">Become a Seller</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container section-padding">
+    <div id="pdRoot"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="logo-container" style="margin-bottom:var(--spacing-lg);">
+            <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+            <span class="logo-text text-gradient" style="color:white;">QuickBasket</span>
+          </a>
+          <p>The premium destination for all your shopping needs.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="help-center.html">Help Center</a></li>
+            <li><a href="track-order.html">Track Order</a></li>
+            <li><a href="returns.html">Returns & Refunds</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul class="footer-links">
+            <li><a href="profile.html">My Profile</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="seller.html">Become a Seller</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom" style="margin-top:30px;border-top:1px solid rgba(255,255,255,0.05);padding-top:20px;display:flex;justify-content:space-between;">
+        <p>© 2026 QuickBasket Marketplace. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script>
+  // ──────────────────────────────────────────
+  // PRODUCT DATABASE — matches IDs used across all cards
+  // ──────────────────────────────────────────
+  const PRODUCTS = {
+    // Flash Sale
+    fs1: {
+      id: 'fs1',
+      brand: 'SONY',
+      title: 'Sony WH-1000XM4 Wireless Noise Cancelling Headphones',
+      category: 'Audio & Sound',
+      price: 18990,
+      mrp: 29990,
+      rating: 4.2,
+      reviews: 4200,
+      stock: 'few', stockLabel: '🟠 Only 12 Left',
+      images: [
+        'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+        'https://images.unsplash.com/photo-1484704849700-f032a568e944?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+        'https://images.unsplash.com/photo-1546435770-a3e426bf472b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#1a1a1a','#b5b5b5','#e3cba7'],
+      sizes: null,
+      description: 'Industry-leading noise cancelling headphones with 30-hour battery, LDAC support for high-res audio, Speak-to-Chat technology, and multi-device pairing. Wear Detection auto-pauses music when headphones are removed.',
+      specs: [
+        ['Driver Unit', '40mm dome type'],
+        ['Frequency Response', '4 Hz–40,000 Hz'],
+        ['Battery Life', 'Up to 30 hours (NC on)'],
+        ['Connectivity', 'Bluetooth 5.0, 3.5mm jack'],
+        ['Noise Cancellation', 'Dual Noise Sensor Technology'],
+        ['Weight', '254g'],
+        ['Microphone', 'Built-in (4 mics)'],
+        ['Water Resistance', 'No'],
+        ['Warranty', '1 Year Manufacturer Warranty'],
+      ],
+      features: ['Industry-Leading Noise Cancellation','30-Hour Battery','LDAC Hi-Res Audio','Speak-to-Chat Technology','Wear Detection','Multi-Device Pairing','Touch Sensor Controls'],
+      seller: 'Sony Official Store',
+      offers: [
+        { icon: 'fa-tag', title: 'Bank Offer', desc: '10% instant discount on HDFC Bank Credit Cards (min. ₹3000)' },
+        { icon: 'fa-shield-alt', title: '2-Year Extended Warranty', desc: 'Available at ₹499 with purchase' },
+        { icon: 'fa-exchange-alt', title: 'No Cost EMI', desc: '₹1,899/month for 12 months on eligible cards' },
+      ],
+      reviews: [
+        { name: 'Rahul Sharma', date: '14 Jun 2026', score: 5, text: 'Absolutely incredible noise cancellation. The battery lasts way longer than my old headphones. Build quality feels premium.', likes: 128, certified: true },
+        { name: 'Priya Mehta', date: '8 Jun 2026', score: 4, text: 'Great sound and ANC. Slightly tight for long sessions but you get used to it. Very happy with the purchase.', likes: 74, certified: true },
+        { name: 'Arjun V', date: '1 Jun 2026', score: 5, text: 'Best headphones I have ever owned. The Speak-to-Chat is a game changer for daily commute.', likes: 52, certified: false },
+      ],
+      relatedIds: ['fs2','r1','n5','b2'],
+    },
+    fs2: {
+      id: 'fs2',
+      brand: 'POLAROID',
+      title: 'Polaroid Instant Vintage Camera with Built-in Flash',
+      category: 'Cameras',
+      price: 4499,
+      mrp: 5999,
+      rating: 5.0,
+      stock: 'in', stockLabel: '🟢 In Stock',
+      images: [
+        'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+        'https://images.unsplash.com/photo-1495745966610-2a67f2297e5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#ffffff','#e63946','#457b9d'],
+      sizes: null,
+      description: 'Capture life\'s moments instantly with this retro-inspired Polaroid camera. Features built-in flash, auto-exposure, and a classic viewfinder. Compatible with Polaroid i-Type and 600 film.',
+      specs: [
+        ['Film Type', 'Polaroid i-Type / 600'],
+        ['Lens', '106mm, f/14'],
+        ['Viewfinder', 'Optical real image'],
+        ['Flash', 'Built-in automatic'],
+        ['Auto Exposure', 'Yes'],
+        ['Dimensions', '105 × 100 × 62mm'],
+        ['Weight', '430g (without film)'],
+        ['Warranty', '1 Year'],
+      ],
+      features: ['Instant Print','Built-in Flash','Auto Exposure','i-Type Film Compatible','Retro Design','Compact & Portable'],
+      seller: 'Polaroid Originals India',
+      offers: [
+        { icon: 'fa-tag', title: 'Bank Offer', desc: '5% cashback on SBI Credit Cards' },
+        { icon: 'fa-gift', title: 'Free Film Pack', desc: 'Get 1 free film pack (8 shots) with purchase' },
+      ],
+      reviews: [
+        { name: 'Sneha Joshi', date: '10 Jun 2026', score: 5, text: 'Such a fun camera! Photos come out instantly and look amazing. Perfect gift idea.', likes: 95, certified: true },
+        { name: 'Dev Patel', date: '5 Jun 2026', score: 5, text: 'Loved it. Great conversation starter at parties. Film is a bit pricey but totally worth it.', likes: 60, certified: true },
+      ],
+      relatedIds: ['fs3','fs1','n1','r2'],
+    },
+    fs3: {
+      id: 'fs3',
+      brand: 'NIKE',
+      title: 'Nike Air Max 270 React Running Shoes',
+      category: 'Footwear',
+      price: 12500,
+      mrp: 14995,
+      rating: 4.5,
+      stock: 'in', stockLabel: '🟢 In Stock',
+      images: [
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+        'https://images.unsplash.com/photo-1608231387042-66d1773d3028?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#e63946','#457b9d','#2d6a4f','#000000'],
+      sizes: ['UK 7','UK 8','UK 9','UK 10','UK 11'],
+      description: 'The Nike Air Max 270 React combines two of Nike\'s most innovative cushioning technologies. The Air unit in the heel provides maximum cushion, while React foam in the midsole delivers lightweight responsiveness.',
+      specs: [
+        ['Upper Material', 'Engineered Mesh'],
+        ['Midsole', 'React foam + Air Max 270 unit'],
+        ['Outsole', 'Rubber waffle pattern'],
+        ['Closure', 'Lace-up'],
+        ['Activity', 'Running, Training'],
+        ['Warranty', '6 Months'],
+      ],
+      features: ['Air Max 270 Unit','React Foam Midsole','Engineered Mesh Upper','Waffle Rubber Outsole','Lightweight Design'],
+      seller: 'Nike India Official',
+      offers: [
+        { icon: 'fa-tag', title: 'Bank Offer', desc: '10% off on Axis Bank Cards (min. ₹2000)' },
+        { icon: 'fa-exchange-alt', title: 'Easy EMI', desc: 'Starting ₹1,042/month on 12-month EMI' },
+      ],
+      reviews: [
+        { name: 'Vikas Gupta', date: '18 Jun 2026', score: 5, text: 'Super comfortable from day one. Great for long runs and also looks stylish for casual wear.', likes: 200, certified: true },
+        { name: 'Anjali Singh', date: '12 Jun 2026', score: 4, text: 'Fits true to size. The Air Max cushioning is excellent. Only wish there were more color options.', likes: 88, certified: true },
+      ],
+      relatedIds: ['fs4','b5','n3','r3'],
+    },
+    fs4: {
+      id: 'fs4',
+      brand: 'APPLE',
+      title: 'Apple Watch Series 8 GPS + Cellular — Midnight Aluminium',
+      category: 'Wearables',
+      price: 34900,
+      mrp: 69800,
+      rating: 5.0,
+      stock: 'out', stockLabel: '🔴 Out of Stock',
+      images: [
+        'https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#1a1a1a','#b5b5b5','#b22222'],
+      sizes: ['41mm','45mm'],
+      description: 'Apple Watch Series 8 features advanced health monitoring including body temperature sensing for cycle tracking, crash detection, and emergency SOS via satellite. Available in GPS + Cellular for always-connected use.',
+      specs: [
+        ['Case Material', 'Aluminium'],
+        ['Display', 'Always-On Retina LTPO2'],
+        ['Health Sensors', 'ECG, Blood Oxygen, Temp'],
+        ['GPS', 'Built-in (L1)'],
+        ['Connectivity', 'Wi-Fi, Bluetooth 5.3, Cellular'],
+        ['Battery', 'Up to 18 hours'],
+        ['Water Resistance', '50m WR'],
+        ['Warranty', '1 Year Apple Warranty'],
+      ],
+      features: ['Crash Detection','Emergency SOS via Satellite','Temperature Sensing','ECG App','Always-On Retina Display','50m Water Resistant'],
+      seller: 'Apple India Official',
+      offers: [
+        { icon: 'fa-bell', title: 'Notify Me', desc: 'Get an alert when this product is back in stock' },
+      ],
+      reviews: [
+        { name: 'Karan Kapoor', date: '3 Jun 2026', score: 5, text: 'Absolute beast of a smartwatch. Health features are incredibly accurate. Miss it when it went out of stock!', likes: 320, certified: true },
+      ],
+      relatedIds: ['r5','b1','fs1','n1'],
+    },
+    // Recommended
+    r1: {
+      id: 'r1',
+      brand: 'SOUNDCORE',
+      title: 'Premium Wireless Earbuds Pro Active ANC',
+      category: 'Audio & Sound',
+      price: 2499,
+      mrp: 4999,
+      rating: 4.0,
+      stock: 'in', stockLabel: '🟢 In Stock',
+      images: [
+        'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+        'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#1a1a1a','#ffffff','#457b9d'],
+      sizes: null,
+      description: 'Crystal-clear sound with Active Noise Cancellation. Up to 8 hours playback + 24 hours with case. IPX5 water resistant. Touch controls. Wireless charging case.',
+      specs: [
+        ['Driver', '11mm dynamic'],
+        ['Frequency', '20Hz - 20kHz'],
+        ['Battery (Buds)', '8 hours'],
+        ['Battery (Case)', '24 hours total'],
+        ['Connectivity', 'Bluetooth 5.2'],
+        ['Codec', 'AAC, SBC'],
+        ['Water Resistance', 'IPX5'],
+        ['Warranty', '1 Year'],
+      ],
+      features: ['Active Noise Cancellation','8+24hr Battery','IPX5 Water Resistant','Wireless Charging Case','Touch Controls'],
+      seller: 'Soundcore Official India',
+      offers: [
+        { icon: 'fa-tag', title: 'Bank Offer', desc: '5% cashback on HDFC Debit Cards' },
+      ],
+      reviews: [
+        { name: 'Meena Rao', date: '15 Jun 2026', score: 4, text: 'Great value for money. ANC is decent and sound quality is surprisingly good for this price.', likes: 45, certified: true },
+      ],
+      relatedIds: ['fs1','n5','b2','r2'],
+    },
+    r2: {
+      id: 'r2',
+      brand: 'KEYCHRON',
+      title: 'Mechanical Backlit Gaming Keyboard (Brown Switches)',
+      category: 'Accessories',
+      price: 4999,
+      mrp: 5899,
+      rating: 5.0,
+      stock: 'few', stockLabel: '🟠 Few Left',
+      images: [
+        'https://images.unsplash.com/photo-1587829741301-dc798b83add3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#1a1a1a','#d4a373'],
+      sizes: ['TKL (87 Key)','Full Size (104 Key)'],
+      description: 'Compact tenkeyless mechanical keyboard with tactile Brown switches, per-key RGB backlighting, and aluminum frame. Dual-mode USB/Wireless (BT 5.1) for seamless multi-device switching.',
+      specs: [
+        ['Switch Type', 'Gateron Brown (Tactile)'],
+        ['Layout', 'TKL / Full Size'],
+        ['Connectivity', 'USB-C + Bluetooth 5.1'],
+        ['Backlight', 'Per-key RGB'],
+        ['Frame', 'Aluminum alloy'],
+        ['Battery', '4000mAh (wireless mode)'],
+        ['Warranty', '1 Year'],
+      ],
+      features: ['Tactile Brown Switches','Per-Key RGB','Dual Mode USB/BT','Aluminum Frame','Hot-Swappable'],
+      seller: 'Keychron India',
+      offers: [
+        { icon: 'fa-tag', title: 'Exchange Offer', desc: 'Get up to ₹800 off on exchange of old keyboard' },
+      ],
+      reviews: [
+        { name: 'Aditya Kumar', date: '11 Jun 2026', score: 5, text: 'The typing feel is fantastic. Brown switches are perfect — not too loud, not too silent. RGB looks gorgeous.', likes: 88, certified: true },
+      ],
+      relatedIds: ['n1','b2','r1','fs2'],
+    },
+    r3: {
+      id: 'r3',
+      brand: 'LEATHERCROFT',
+      title: 'Handcrafted Genuine Leather Bi-fold Wallet',
+      category: 'Fashion',
+      price: 1299,
+      mrp: 2499,
+      rating: 4.0,
+      stock: 'in', stockLabel: '🟢 In Stock',
+      images: [
+        'https://images.unsplash.com/photo-1627124718515-47f9931b3997?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#8B4513','#1a1a1a','#d4a373'],
+      sizes: null,
+      description: 'Premium full-grain leather wallet with RFID blocking technology. Slim bi-fold design with 8 card slots, 2 bill compartments, and ID window. Handstitched for durability.',
+      specs: [
+        ['Material', 'Full-Grain Genuine Leather'],
+        ['Card Slots', '8'],
+        ['Bill Compartments', '2'],
+        ['RFID Blocking', 'Yes'],
+        ['Dimensions', '9 × 11 × 1.5 cm'],
+        ['Warranty', '6 Months'],
+      ],
+      features: ['RFID Blocking','Full-Grain Leather','8 Card Slots','Slim Bi-fold','Handstitched'],
+      seller: 'LeatherCroft India',
+      offers: [
+        { icon: 'fa-gift', title: 'Gift Wrapping', desc: 'Free premium gift wrapping available at checkout' },
+      ],
+      reviews: [
+        { name: 'Rohit Das', date: '9 Jun 2026', score: 4, text: 'Excellent leather quality. Slim enough for back pocket and the RFID blocking works perfectly.', likes: 55, certified: true },
+      ],
+      relatedIds: ['b5','n3','r4','fs3'],
+    },
+    r4: {
+      id: 'r4',
+      brand: 'MORPHY RICHARDS',
+      title: 'Programmable Drip Coffee Maker & Espresso Center',
+      category: 'Home Appliances',
+      price: 7490,
+      mrp: 9990,
+      rating: 4.5,
+      stock: 'in', stockLabel: '🟢 In Stock',
+      images: [
+        'https://images.unsplash.com/photo-1517256064527-09c53b2d0c6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#1a1a1a','#c0c0c0'],
+      sizes: null,
+      description: '10-cup programmable coffee maker with 24-hour programmability, brew-pause feature, and keep-warm plate. Stainless steel thermal carafe keeps coffee hot for hours.',
+      specs: [
+        ['Capacity', '10 Cups'],
+        ['Power', '900W'],
+        ['Programmable', 'Yes (24 hours)'],
+        ['Brew Pause', 'Yes'],
+        ['Keep Warm', 'Yes (2 hours)'],
+        ['Carafe', 'Glass'],
+        ['Warranty', '2 Years'],
+      ],
+      features: ['10-Cup Capacity','24-Hr Programmable','Brew-Pause','Keep-Warm Plate','Removable Filter Basket'],
+      seller: 'Morphy Richards India',
+      offers: [
+        { icon: 'fa-tag', title: 'Bank Offer', desc: 'Flat ₹500 off on Kotak Bank Credit Cards' },
+      ],
+      reviews: [
+        { name: 'Lata Sharma', date: '7 Jun 2026', score: 5, text: 'Makes perfect coffee every morning. Programmable feature is super convenient — coffee is ready when I wake up!', likes: 39, certified: true },
+      ],
+      relatedIds: ['n2','n4','b3','b4'],
+    },
+    r5: {
+      id: 'r5',
+      brand: 'BOULT',
+      title: 'Premium AMOLED Smart Watch GPS — Health Edition',
+      category: 'Wearables',
+      price: 5999,
+      mrp: 9999,
+      rating: 5.0,
+      stock: 'in', stockLabel: '🟢 In Stock',
+      images: [
+        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#1a1a1a','#b5b5b5','#2d6a4f'],
+      sizes: ['44mm'],
+      description: 'Feature-rich AMOLED smartwatch with built-in GPS, 100+ workout modes, SpO2 monitoring, sleep tracking, and 7-day battery life. Bluetooth calling and voice assistant support.',
+      specs: [
+        ['Display', '1.85" AMOLED'],
+        ['Resolution', '240×280px'],
+        ['Battery', '7 days typical use'],
+        ['GPS', 'Built-in'],
+        ['Health Sensors', 'SpO2, Heart Rate, Sleep'],
+        ['Water Resistance', 'IP68'],
+        ['Connectivity', 'Bluetooth 5.0'],
+        ['Warranty', '1 Year'],
+      ],
+      features: ['AMOLED Display','Built-in GPS','100+ Workout Modes','SpO2 Monitoring','7-Day Battery','IP68 Water Resistant','Bluetooth Calling'],
+      seller: 'Boult Audio Official',
+      offers: [
+        { icon: 'fa-tag', title: 'Bank Offer', desc: '10% cashback on ICICI Debit Cards' },
+        { icon: 'fa-exchange-alt', title: 'No Cost EMI', desc: '₹500/month for 12 months' },
+      ],
+      reviews: [
+        { name: 'Sunita R', date: '13 Jun 2026', score: 5, text: 'Great watch for this price. AMOLED screen is very bright and clear. GPS is accurate for runs.', likes: 72, certified: true },
+      ],
+      relatedIds: ['fs4','b1','fs1','n1'],
+    },
+    // Best Sellers
+    b1: {
+      id: 'b1',
+      brand: 'XIAOMI',
+      title: 'Fitness Tracker Band with 24/7 Heart Rate Monitor',
+      category: 'Wearables',
+      price: 2999,
+      mrp: 4999,
+      rating: 5.0,
+      stock: 'in', stockLabel: '🟢 In Stock',
+      images: [
+        'https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#1a1a1a','#e63946','#457b9d'],
+      sizes: null,
+      description: 'Slim fitness tracker with 1.47" AMOLED display, 24/7 heart rate monitoring, SpO2, sleep tracking, stress monitoring, and 14-day battery. Water resistant to 5ATM.',
+      specs: [
+        ['Display', '1.47" AMOLED'],
+        ['Battery', '14 days'],
+        ['Sensors', 'Heart Rate, SpO2, Stress'],
+        ['Water Resistance', '5ATM'],
+        ['GPS', 'Connected GPS'],
+        ['Warranty', '1 Year'],
+      ],
+      features: ['24/7 Heart Rate','SpO2 Monitoring','14-Day Battery','5ATM Water Resistant','Stress Tracking','Sleep Tracking'],
+      seller: 'Xiaomi India Official',
+      offers: [
+        { icon: 'fa-tag', title: 'Bank Offer', desc: 'Flat 5% off on all RuPay Cards' },
+      ],
+      reviews: [
+        { name: 'Mohit Gupta', date: '20 Jun 2026', score: 5, text: 'Best budget fitness band. Accuracy is great and battery really does last 2 weeks.', likes: 510, certified: true },
+        { name: 'Rekha Singh', date: '17 Jun 2026', score: 5, text: 'Lightweight, comfortable, and packed with features. Love the stress monitoring feature.', likes: 240, certified: true },
+      ],
+      relatedIds: ['r5','fs4','fs1','n1'],
+    },
+    b2: {
+      id: 'b2',
+      brand: 'ANKER',
+      title: 'Multiport USB-C Hub 8-in-1 Adapter',
+      category: 'Electronics',
+      price: 1499,
+      mrp: 2999,
+      rating: 4.0,
+      stock: 'in', stockLabel: '🟢 In Stock',
+      images: [
+        'https://images.unsplash.com/photo-1468495244123-6c6c332eeece?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#c0c0c0','#1a1a1a'],
+      sizes: null,
+      description: '8-in-1 USB-C hub with 4K HDMI, 100W Power Delivery, SD/TF card reader, 3 USB 3.0 ports, and Ethernet. Compact aluminum design, plug-and-play.',
+      specs: [
+        ['Ports', 'HDMI, 3×USB 3.0, SD/TF, PD, Ethernet'],
+        ['HDMI Output', '4K@30Hz'],
+        ['Power Delivery', '100W pass-through'],
+        ['USB Speed', 'USB 3.0 (5Gbps)'],
+        ['Ethernet', '1000Mbps'],
+        ['Compatibility', 'MacBook, iPad Pro, Windows'],
+        ['Warranty', '18 Months'],
+      ],
+      features: ['8-in-1','4K HDMI','100W PD','SD Card Reader','Gigabit Ethernet','Plug & Play'],
+      seller: 'Anker India',
+      offers: [
+        { icon: 'fa-tag', title: 'Bank Offer', desc: '8% off on SBI Credit Cards' },
+      ],
+      reviews: [
+        { name: 'Aman Tiwari', date: '16 Jun 2026', score: 4, text: 'Excellent hub. Works flawlessly with MacBook. 4K HDMI output is crisp. PD charging is fast.', likes: 130, certified: true },
+      ],
+      relatedIds: ['r2','n1','fs1','b1'],
+    },
+    b3: {
+      id: 'b3',
+      brand: 'FEATHERLITE',
+      title: 'Ergonomic Office Chair with High Back Mesh Support',
+      category: 'Home & Furniture',
+      price: 15900,
+      mrp: 22900,
+      rating: 4.5,
+      stock: 'few', stockLabel: '🟠 Few Left',
+      images: [
+        'https://images.unsplash.com/photo-1505797149-43b0069ec26b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#1a1a1a','#808080'],
+      sizes: null,
+      description: 'Premium ergonomic chair with lumbar support, adjustable armrests, and breathable mesh back. Suitable for 8+ hour work sessions. Heavy duty base with smooth 360° swivel casters.',
+      specs: [
+        ['Material', 'Breathable Mesh + Foam'],
+        ['Adjustments', 'Height, Armrest, Lumbar, Tilt'],
+        ['Max Load', '130 kg'],
+        ['Seat Height', '45–55 cm adjustable'],
+        ['Base', '5-star nylon with casters'],
+        ['Assembly', 'Required (tools included)'],
+        ['Warranty', '2 Years'],
+      ],
+      features: ['Lumbar Support','Adjustable Armrests','Breathable Mesh Back','360° Swivel','Tilt Lock','Heavy Duty Base'],
+      seller: 'Featherlite Furniture',
+      offers: [
+        { icon: 'fa-tag', title: 'Bank Offer', desc: '12% off on HDFC Bank EMI (min. ₹5000)' },
+        { icon: 'fa-exchange-alt', title: 'Easy EMI', desc: '₹1,325/month for 12 months' },
+      ],
+      reviews: [
+        { name: 'Suresh P', date: '14 Jun 2026', score: 5, text: 'Back pain is gone after switching to this chair. Assembly was straightforward. Highly recommended for WFH setups.', likes: 205, certified: true },
+      ],
+      relatedIds: ['r4','n2','n4','b4'],
+    },
+    b4: {
+      id: 'b4',
+      brand: 'STASHER',
+      title: 'Vacuum Insulated Stainless Steel Water Bottle',
+      category: 'Kitchen & Dining',
+      price: 999,
+      mrp: 1999,
+      rating: 4.0,
+      stock: 'in', stockLabel: '🟢 In Stock',
+      images: [
+        'https://images.unsplash.com/photo-1602143407151-7111542de6e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#1e6091','#52796f','#e63946','#1a1a1a'],
+      sizes: ['500ml','750ml','1000ml'],
+      description: 'Triple-wall vacuum insulated stainless steel bottle keeps drinks cold for 24 hours or hot for 12 hours. BPA-free, leak-proof lid, wide mouth for easy cleaning.',
+      specs: [
+        ['Material', '18/8 Stainless Steel'],
+        ['Insulation', 'Triple-wall vacuum'],
+        ['Cold', '24 hours'],
+        ['Hot', '12 hours'],
+        ['Mouth', 'Wide (6.8cm)'],
+        ['BPA Free', 'Yes'],
+        ['Warranty', '1 Year'],
+      ],
+      features: ['Triple-Wall Insulation','24hr Cold / 12hr Hot','BPA Free','Leak-Proof Lid','Wide Mouth','Dishwasher Safe'],
+      seller: 'Stasher India',
+      offers: [
+        { icon: 'fa-tag', title: 'Bank Offer', desc: 'Buy 2 get 10% extra off (auto-applied)' },
+      ],
+      reviews: [
+        { name: 'Nisha V', date: '18 Jun 2026', score: 4, text: 'Keeps water cold all day even in summer. Good build quality at this price point.', likes: 78, certified: true },
+      ],
+      relatedIds: ['r4','r3','n4','b5'],
+    },
+    b5: {
+      id: 'b5',
+      brand: 'RAY-BAN',
+      title: 'Classic Polarized Retro Wayfarer Sunglasses',
+      category: 'Fashion',
+      price: 1999,
+      mrp: 3999,
+      rating: 5.0,
+      stock: 'in', stockLabel: '🟢 In Stock',
+      images: [
+        'https://images.unsplash.com/photo-1572635196237-14b3f281503f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#1a1a1a','#c0a080','#8B0000'],
+      sizes: null,
+      description: 'Iconic Wayfarer silhouette with polarized lenses for 100% UV protection. Lightweight acetate frame, scratch-resistant lenses, and spring-loaded hinges for a comfortable fit.',
+      specs: [
+        ['Lens Material', 'Polarized Polycarbonate'],
+        ['Frame Material', 'Acetate'],
+        ['UV Protection', '100% UV400'],
+        ['Lens Width', '52mm'],
+        ['Bridge', '18mm'],
+        ['Warranty', '2 Years'],
+      ],
+      features: ['Polarized Lenses','100% UV400','Scratch Resistant','Lightweight Acetate','Spring Hinges','Iconic Wayfarer Shape'],
+      seller: 'Ray-Ban India Official',
+      offers: [
+        { icon: 'fa-tag', title: 'Bank Offer', desc: 'Flat ₹200 off on Paytm Wallet' },
+        { icon: 'fa-gift', title: 'Free Case', desc: 'Includes hard shell case & cleaning cloth' },
+      ],
+      reviews: [
+        { name: 'Pooja Sharma', date: '19 Jun 2026', score: 5, text: 'Premium quality at a great price. Polarization is excellent — glare is completely gone. Style is timeless.', likes: 142, certified: true },
+      ],
+      relatedIds: ['r3','fs3','n3','b4'],
+    },
+    // New Arrivals
+    n1: {
+      id: 'n1',
+      brand: 'LOGITECH',
+      title: 'Ultra Wireless RGB Gaming Mouse (16000 DPI)',
+      category: 'Gaming',
+      price: 3999,
+      mrp: 4999,
+      rating: 4.0,
+      stock: 'in', stockLabel: '🟢 In Stock',
+      images: [
+        'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#1a1a1a'],
+      sizes: null,
+      description: 'HERO 16K sensor for pixel-perfect accuracy at 16,000 DPI. Wireless with 1ms LIGHTSPEED technology. Per-button programmable RGB lighting and up to 60 hours battery life.',
+      specs: [
+        ['Sensor', 'HERO 16K'],
+        ['DPI Range', '100 – 16,000'],
+        ['Buttons', '6 programmable'],
+        ['Connectivity', 'LIGHTSPEED Wireless + USB-C'],
+        ['Battery', '60 hours (RGB off)'],
+        ['Weight', '101g'],
+        ['Warranty', '2 Years'],
+      ],
+      features: ['16K HERO Sensor','LIGHTSPEED Wireless','1ms Response','Per-Button RGB','60hr Battery','Adjustable DPI'],
+      seller: 'Logitech India',
+      offers: [
+        { icon: 'fa-tag', title: 'Bank Offer', desc: '5% off on Axis Bank Credit Cards' },
+      ],
+      reviews: [
+        { name: 'Harsh Patel', date: '20 Jun 2026', score: 4, text: 'Absolutely precision mouse. Zero lag in wireless mode. RGB is gorgeous. Best gaming mouse I have used.', likes: 35, certified: true },
+      ],
+      relatedIds: ['r2','b2','n2','fs1'],
+    },
+    n2: {
+      id: 'n2',
+      brand: 'PHILIPS HUE',
+      title: 'WiFi RGB Smart Table Lamp (Alexa & Google Support)',
+      category: 'Smart Home',
+      price: 3499,
+      mrp: 4499,
+      rating: 4.0,
+      stock: 'in', stockLabel: '🟢 In Stock',
+      images: [
+        'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#ffffff','#1a1a1a'],
+      sizes: null,
+      description: '16 million color RGB smart lamp with app control, voice control via Alexa & Google Assistant. Schedule timers, create scenes, and sync with music. No hub required.',
+      specs: [
+        ['Connectivity', 'Wi-Fi 2.4GHz'],
+        ['Colors', '16 million RGB'],
+        ['Voice Control', 'Alexa, Google, Siri'],
+        ['App', 'iOS & Android'],
+        ['Power', '10W'],
+        ['Warranty', '1 Year'],
+      ],
+      features: ['16M Colors','Voice Control','App Control','Music Sync','Schedule Timers','No Hub Required'],
+      seller: 'Philips Hue India',
+      offers: [
+        { icon: 'fa-tag', title: 'Bank Offer', desc: 'Buy 2 for ₹5999 (save ₹999 extra)' },
+      ],
+      reviews: [
+        { name: 'Ankita P', date: '20 Jun 2026', score: 4, text: 'Setup was easy and Alexa integration works perfectly. Great ambiance for evening work sessions.', likes: 18, certified: true },
+      ],
+      relatedIds: ['n4','r4','b3','n1'],
+    },
+    n3: {
+      id: 'n3',
+      brand: 'WILDCRAFT',
+      title: 'Waterproof Anti-Theft Travel Backpack — 40L',
+      category: 'Travel & Accessories',
+      price: 2499,
+      mrp: 4500,
+      rating: 4.5,
+      stock: 'in', stockLabel: '🟢 In Stock',
+      images: [
+        'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#1a1a1a','#2d6a4f','#e63946'],
+      sizes: ['30L','40L'],
+      description: '40L anti-theft backpack with hidden zipper pockets, USB charging port, and rain cover included. Padded laptop compartment (fits 15.6"), ergonomic back support.',
+      specs: [
+        ['Capacity', '40 Liters'],
+        ['Laptop Compartment', 'Up to 15.6"'],
+        ['USB Port', 'External charging port'],
+        ['Material', 'Waterproof Polyester'],
+        ['Anti-theft', 'Hidden pockets, lock zipper'],
+        ['Rain Cover', 'Included'],
+        ['Warranty', '1 Year'],
+      ],
+      features: ['Anti-Theft Hidden Pockets','USB Charging Port','Waterproof','Rain Cover','Padded Laptop Slot','Ergonomic Back Panel'],
+      seller: 'Wildcraft India',
+      offers: [
+        { icon: 'fa-gift', title: 'Free Rain Cover', desc: 'Rain cover included free' },
+      ],
+      reviews: [
+        { name: 'Ravi Kumar', date: '19 Jun 2026', score: 5, text: 'Excellent backpack for travel. Anti-theft pockets are very clever. Rain cover is a bonus. Fits airline overhead.', likes: 27, certified: true },
+      ],
+      relatedIds: ['r3','b5','n4','b4'],
+    },
+    n4: {
+      id: 'n4',
+      brand: 'MUJI',
+      title: 'Essential Oils Ultrasonic Aroma Mist Diffuser',
+      category: 'Smart Home',
+      price: 1899,
+      mrp: 2999,
+      rating: 4.0,
+      stock: 'in', stockLabel: '🟢 In Stock',
+      images: [
+        'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#ffffff','#d4a373'],
+      sizes: null,
+      description: 'Ultrasonic aroma diffuser with 500ml tank, 7-color ambient LED, timer settings, and auto-shutoff. Runs silently for up to 12 hours. BPA-free, suitable for bedrooms, offices, and living rooms.',
+      specs: [
+        ['Tank Capacity', '500ml'],
+        ['Runtime', 'Up to 12 hours'],
+        ['LED', '7 ambient colors'],
+        ['Noise', '< 30dB (silent)'],
+        ['Auto Shutoff', 'Yes'],
+        ['Timer', '1h / 3h / 6h / continuous'],
+        ['BPA Free', 'Yes'],
+        ['Warranty', '1 Year'],
+      ],
+      features: ['500ml Tank','12-Hour Runtime','7-Color LED','Auto-Shutoff','Timer Settings','BPA Free','Silent Operation'],
+      seller: 'MUJI India',
+      offers: [
+        { icon: 'fa-tag', title: 'Combo Offer', desc: 'Buy with essential oils pack and save ₹300' },
+      ],
+      reviews: [
+        { name: 'Meena Devi', date: '18 Jun 2026', score: 4, text: 'Great diffuser. Runs silently all night. LED colors are soothing. Easy to clean.', likes: 21, certified: true },
+      ],
+      relatedIds: ['n2','r4','b3','b4'],
+    },
+    n5: {
+      id: 'n5',
+      brand: 'JBL',
+      title: 'Outdoor Waterproof Bluetooth Speaker Pro',
+      category: 'Audio & Sound',
+      price: 3499,
+      mrp: 5999,
+      rating: 5.0,
+      stock: 'few', stockLabel: '🟠 Few Left',
+      images: [
+        'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+      ],
+      colors: ['#1a1a1a','#e63946','#457b9d','#2d6a4f'],
+      sizes: null,
+      description: 'Powerful 20W outdoor speaker with IP67 waterproof rating, 20-hour battery, JBL PartyBoost for multi-speaker linking, and built-in power bank. Ideal for outdoor adventures.',
+      specs: [
+        ['Output Power', '20W RMS'],
+        ['Battery Life', '20 hours'],
+        ['Bluetooth', '5.1'],
+        ['Water Resistance', 'IP67 (submersible)'],
+        ['USB-C Charging', 'Yes'],
+        ['PartyBoost', 'Yes (link multiple speakers)'],
+        ['Built-in Powerbank', 'Yes'],
+        ['Warranty', '1 Year'],
+      ],
+      features: ['20W Powerful Sound','IP67 Waterproof','20-Hour Battery','PartyBoost','Built-in Powerbank','Floats on Water'],
+      seller: 'JBL India Official',
+      offers: [
+        { icon: 'fa-tag', title: 'Bank Offer', desc: '10% off on Yes Bank Credit Cards' },
+        { icon: 'fa-exchange-alt', title: 'No Cost EMI', desc: '₹292/month for 12 months' },
+      ],
+      reviews: [
+        { name: 'Tarun Singh', date: '17 Jun 2026', score: 5, text: 'Insane bass for this size. Took it to the beach and it handled sand and water perfectly. 20hrs battery is real.', likes: 85, certified: true },
+      ],
+      relatedIds: ['fs1','r1','b2','n1'],
+    },
+  };
+
+  // ──────────────────────────────────────────
+  // RENDER
+  // ──────────────────────────────────────────
+  (async function() {
+    const root = document.getElementById('pdRoot');
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    let p = PRODUCTS[id];
+
+    if (!p && id) {
+      try {
+        const bp = await apiFetch('/products/' + id);
+        if (bp) {
+          p = {
+            id: bp.id,
+            brand: bp.brand || 'GENERIC',
+            title: bp.name,
+            category: bp.category || 'General',
+            price: bp.price,
+            mrp: bp.originalPrice || bp.price,
+            rating: bp.rating || 4.0,
+            reviews: Array.isArray(bp.reviews) ? bp.reviews.map(r => ({
+              name: r.user ? r.user.name : 'Anonymous',
+              date: new Date(r.createdAt || Date.now()).toLocaleDateString('en-IN'),
+              score: r.rating || 4,
+              text: r.comment || 'Great product!',
+              likes: r.likes || 0,
+              certified: true
+            })) : [],
+            stock: bp.stock > 0 ? (bp.stock <= 5 ? 'few' : 'in') : 'out',
+            stockLabel: bp.stock > 0 ? (bp.stock <= 5 ? `🟠 Only ${bp.stock} Left` : '🟢 In Stock') : '🔴 Out of Stock',
+            images: (bp.images && bp.images.length) ? bp.images : [bp.image || 'https://images.unsplash.com/photo-1598327105666-5b89351aff97'],
+            colors: bp.colors || null,
+            sizes: bp.sizes || null,
+            description: bp.description || 'No description available.',
+            specs: (bp.specs && bp.specs.length) ? bp.specs : [
+              ['Category', bp.category || 'General'],
+              ['Brand', bp.brand || 'GENERIC'],
+              ['Warranty', '1 Year Manufacturer Warranty']
+            ],
+            features: (bp.features && bp.features.length) ? bp.features : ['Premium Quality', 'Fast Shipping'],
+            seller: (bp.seller && bp.seller.storeName) ? bp.seller.storeName : 'QuickBasket Seller',
+            offers: bp.offers || [
+              { icon: 'fa-tag', title: 'Bank Offer', desc: '10% instant discount on major credit cards' },
+              { icon: 'fa-truck', title: 'Free Shipping', desc: 'On orders above ₹999' }
+            ],
+            relatedIds: bp.relatedIds || []
+          };
+        }
+      } catch (err) {
+        console.error('Failed to load product from backend API:', err);
+      }
+    }
+
+    if (!p) {
+      root.innerHTML = `
+        <div class="pd-not-found">
+          <i class="fas fa-box-open"></i>
+          <h2>Product not found</h2>
+          <p style="color:var(--text-muted);margin:12px 0;">The product you're looking for doesn't exist or may have been removed.</p>
+          <a href="../index.html" class="btn btn-primary" style="display:inline-flex;gap:8px;margin-top:16px;">
+            <i class="fas fa-home"></i> Back to Home
+          </a>
+        </div>`;
+      return;
+    }
+
+    // discount %
+    const disc = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+
+    // stock class
+    const stockCls = p.stock === 'in' ? 'in' : p.stock === 'few' ? 'few' : 'out';
+
+    // star html helper
+    function starHtml(score) {
+      let s = '';
+      for (let i = 1; i <= 5; i++) {
+        if (score >= i) s += '<i class="fas fa-star"></i>';
+        else if (score >= i - 0.5) s += '<i class="fas fa-star-half-alt"></i>';
+        else s += '<i class="far fa-star"></i>';
+      }
+      return s;
+    }
+
+    // reviews html
+    const reviewData = Array.isArray(p.reviews) ? p.reviews : [];
+    const reviewsHtml = reviewData.map(r => `
+      <div class="pd-review-card">
+        <div class="pd-review-header">
+          <div class="pd-review-avatar">${r.name.split(' ').map(w=>w[0]).join('').substring(0,2)}</div>
+          <div class="pd-review-meta">
+            <div class="pd-review-name">${r.name}</div>
+            <div class="pd-review-stars">${starHtml(r.score)} &nbsp;<span style="color:var(--text-muted);font-size:0.78rem;">${r.date}</span></div>
+            ${r.certified ? '<div class="pd-certified"><i class="fas fa-check-circle"></i> Certified Buyer</div>' : ''}
+          </div>
+        </div>
+        <div class="pd-review-text">${r.text}</div>
+        <div class="pd-review-likes">
+          <span><i class="far fa-thumbs-up"></i> ${r.likes} found this helpful</span>
+          <span style="cursor:pointer;color:var(--primary);">Report</span>
+        </div>
+      </div>`).join('');
+
+    // related html
+    const relatedHtml = (p.relatedIds || [])
+      .map(rid => PRODUCTS[rid])
+      .filter(Boolean)
+      .map(rp => `
+        <a href="product.html?id=${rp.id}" class="pd-related-card">
+          <img src="${rp.images[0]}" alt="${rp.title}" loading="lazy">
+          <div class="pd-related-card-body">
+            <div class="pd-related-card-title">${rp.title}</div>
+            <div class="pd-related-card-price">₹${rp.price.toLocaleString('en-IN')}</div>
+          </div>
+        </a>`).join('');
+
+    // thumbnails
+    const thumbsHtml = p.images.map((img, i) => `
+      <div class="pd-thumb ${i===0?'active':''}" onclick="switchImg(${i})">
+        <img src="${img}" alt="thumb ${i+1}">
+      </div>`).join('');
+
+    // specs rows
+    const specsHtml = (p.specs||[]).map(([k,v]) => `
+      <tr><td>${k}</td><td>${v}</td></tr>`).join('');
+
+    // offers html
+    const offersHtml = (p.offers||[]).map(o => `
+      <div class="pd-offer-item">
+        <i class="fas ${o.icon}"></i>
+        <span><b>${o.title}</b>: ${o.desc}</span>
+      </div>`).join('');
+
+    // variants
+    const sizesHtml = p.sizes ? `
+      <div class="pd-variants">
+        <h4>Size</h4>
+        <div class="pd-variant-options">
+          ${p.sizes.map((s,i) => `<button class="pd-variant-btn ${i===0?'active':''}" onclick="selectSize(this)">${s}</button>`).join('')}
+        </div>
+      </div>` : '';
+
+    const colorsHtml = p.colors ? `
+      <div class="pd-variants">
+        <h4>Color</h4>
+        <div class="pd-variant-options">
+          ${p.colors.map((c,i) => `<div class="pd-color-dot ${i===0?'active':''}" style="background:${c};" onclick="selectColor(this)" title="${c}"></div>`).join('')}
+        </div>
+      </div>` : '';
+
+    // CTA
+    const ctaHtml = p.stock !== 'out' ? `
+      <div class="pd-cta">
+        <button class="btn btn-add-cart" onclick="addToCart('${p.id}','${p.title}',${p.price},'${p.images[0]}')">
+          <i class="fas fa-shopping-cart"></i> Add to Cart
+        </button>
+        <a href="checkout.html?buyNow=${p.id}" class="btn btn-buy-now">
+          <i class="fas fa-bolt"></i> Buy Now
+        </a>
+      </div>` : `
+      <div class="pd-cta">
+        <button class="btn" style="flex:1;padding:13px;background:var(--text-light);color:#fff;cursor:not-allowed;border-radius:var(--radius-md);" disabled>
+          <i class="fas fa-ban"></i> Out of Stock
+        </button>
+      </div>`;
+
+    // rating bar distribution
+    const avgScore = parseFloat(p.rating) || 4;
+    const ratingDistHtml = [5,4,3,2,1].map(star => {
+      const pct = star === Math.round(avgScore) ? 65 : star === Math.round(avgScore)-1 ? 20 : 5;
+      return `
+        <div class="pd-bar-row">
+          <span style="min-width:12px;">${star}</span>
+          <i class="fas fa-star" style="color:#F59E0B;font-size:0.72rem;"></i>
+          <div class="pd-bar-track"><div class="pd-bar-fill" style="width:${pct}%"></div></div>
+          <span style="min-width:30px;text-align:right;">${pct}%</span>
+        </div>`;
+    }).join('');
+
+    // features list
+    const featuresHtml = (p.features||[]).map(f => `
+      <li style="margin-bottom:8px;font-size:0.88rem;color:var(--text-muted);display:flex;gap:8px;align-items:center;">
+        <i class="fas fa-check-circle" style="color:var(--primary);font-size:0.8rem;flex-shrink:0;"></i> ${f}
+      </li>`).join('');
+
+    root.innerHTML = `
+      <!-- Breadcrumb -->
+      <nav class="pd-breadcrumb" aria-label="breadcrumb">
+        <a href="../index.html">Home</a>
+        <span><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i></span>
+        <a href="shop.html">${p.category}</a>
+        <span><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i></span>
+        <span>${p.title.substring(0,45)}…</span>
+      </nav>
+
+      <!-- Main grid -->
+      <div class="pd-layout">
+        <!-- Left: Gallery -->
+        <div class="pd-gallery">
+          <div class="pd-main-img-wrap" id="mainImgWrap">
+            <img id="mainImg" src="${p.images[0]}" alt="${p.title}">
+          </div>
+          <div class="pd-thumbnails">${thumbsHtml}</div>
+          <div class="pd-gallery-actions">
+            <button id="wishlistBtn" onclick="toggleWishlist()">
+              <i class="far fa-heart" id="wishlistIcon"></i> Wishlist
+            </button>
+            <button onclick="addToCompare('${p.id}','${p.title}',${p.price},'${p.images[0]}')">
+              <i class="fas fa-balance-scale"></i> Compare
+            </button>
+            <button onclick="shareProduct()">
+              <i class="fas fa-share-alt"></i> Share
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Info -->
+        <div class="pd-info">
+          <div>
+            <span class="pd-brand-tag">${p.brand}</span>
+          </div>
+          <h1 class="pd-title">${p.title}</h1>
+
+          <!-- Rating -->
+          <div class="pd-rating-row">
+            <div class="pd-rating-badge">
+              ${avgScore.toFixed(1)} <i class="fas fa-star" style="font-size:0.75rem;"></i>
+            </div>
+            <span class="pd-rating-count">${(p.reviews||'—')} Ratings & Reviews</span>
+            <span class="pd-verified"><i class="fas fa-check-circle"></i> Verified</span>
+          </div>
+
+          <hr class="pd-divider">
+
+          <!-- Price -->
+          <div class="pd-price-block">
+            <span class="pd-current-price">₹${p.price.toLocaleString('en-IN')}</span>
+            <span class="pd-old-price">₹${p.mrp.toLocaleString('en-IN')}</span>
+            <span class="pd-discount">${disc}% off</span>
+          </div>
+
+          <!-- Stock -->
+          <div class="pd-stock ${stockCls}">${p.stockLabel}</div>
+
+          <!-- Offers -->
+          ${offersHtml ? `<div class="pd-offers"><h4><i class="fas fa-gift" style="color:var(--primary);margin-right:6px;"></i>Available Offers</h4>${offersHtml}</div>` : ''}
+
+          ${sizesHtml}
+          ${colorsHtml}
+
+          <!-- Delivery -->
+          <div class="pd-delivery">
+            <h4><i class="fas fa-map-marker-alt" style="color:var(--primary);margin-right:6px;"></i>Delivery</h4>
+            <div class="pd-delivery-input-row">
+              <input type="text" id="pincodeInput" maxlength="6" placeholder="Enter 6-digit pincode">
+              <button class="btn btn-primary" style="padding:8px 16px;font-size:0.85rem;" onclick="checkPincode()">Check</button>
+            </div>
+            <div class="pd-delivery-result" id="deliveryResult"></div>
+          </div>
+
+          <!-- Seller -->
+          <div class="pd-seller">
+            <i class="fas fa-store" style="color:var(--primary);"></i>
+            Sold by: <strong>${p.seller}</strong>
+            <span style="color:#10B981;font-size:0.8rem;margin-left:6px;"><i class="fas fa-check-circle"></i> Trusted</span>
+          </div>
+
+          <!-- CTA -->
+          ${ctaHtml}
+
+          <!-- Services -->
+          <div style="display:flex;gap:16px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color);">
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-muted);">
+              <i class="fas fa-undo" style="color:var(--primary);"></i> 30-Day Returns
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-muted);">
+              <i class="fas fa-shield-alt" style="color:var(--primary);"></i> Secure Payment
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-muted);">
+              <i class="fas fa-truck" style="color:var(--primary);"></i> Free Delivery ≥₹999
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-muted);">
+              <i class="fas fa-headset" style="color:var(--primary);"></i> 24/7 Support
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="pd-tabs">
+        <div class="pd-tab-nav">
+          <button class="pd-tab-btn active" onclick="switchTab('desc',this)">Description</button>
+          <button class="pd-tab-btn" onclick="switchTab('specs',this)">Specifications</button>
+          <button class="pd-tab-btn" onclick="switchTab('features',this)">Features</button>
+          <button class="pd-tab-btn" onclick="switchTab('reviews',this)">Reviews (${reviewData.length})</button>
+        </div>
+
+        <!-- Description Tab -->
+        <div class="pd-tab-content active" id="tab-desc">
+          <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.8;max-width:700px;">${p.description}</p>
+        </div>
+
+        <!-- Specs Tab -->
+        <div class="pd-tab-content" id="tab-specs">
+          <table class="pd-specs-table">
+            <tbody>${specsHtml}</tbody>
+          </table>
+        </div>
+
+        <!-- Features Tab -->
+        <div class="pd-tab-content" id="tab-features">
+          <ul style="padding-left:0;list-style:none;">${featuresHtml}</ul>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div class="pd-tab-content" id="tab-reviews">
+          <div class="pd-reviews-summary">
+            <div class="pd-avg-score">
+              <div class="score">${avgScore.toFixed(1)}</div>
+              <div style="color:#F59E0B;font-size:1.1rem;">${starHtml(avgScore)}</div>
+              <div class="out-of">out of 5</div>
+            </div>
+            <div class="pd-rating-bars">${ratingDistHtml}</div>
+          </div>
+          ${reviewsHtml || '<p style="color:var(--text-muted);">No reviews yet.</p>'}
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <div style="margin-top:36px;">
+        <h2 class="section-title" style="margin-bottom:4px;">Similar Products</h2>
+        <p class="section-subtitle">You might also like</p>
+        <div class="pd-related-grid">${relatedHtml}</div>
+      </div>
+    `;
+
+    // ── DOM helpers ──
+    window.switchImg = function(idx) {
+      document.getElementById('mainImg').src = p.images[idx];
+      document.querySelectorAll('.pd-thumb').forEach((t,i) => t.classList.toggle('active', i===idx));
+    };
+
+    window.switchTab = function(tab, btn) {
+      document.querySelectorAll('.pd-tab-content').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.pd-tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-'+tab).classList.add('active');
+      btn.classList.add('active');
+    };
+
+    window.selectSize = function(btn) {
+      document.querySelectorAll('.pd-variant-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    };
+    window.selectColor = function(dot) {
+      document.querySelectorAll('.pd-color-dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+    };
+
+    window.checkPincode = function() {
+      const pin = document.getElementById('pincodeInput').value.trim();
+      const res = document.getElementById('deliveryResult');
+      if (/^\d{6}$/.test(pin)) {
+        const days = parseInt(pin.slice(-1)) < 5 ? '1-2' : '2-3';
+        res.innerHTML = `<span style="color:#10B981;"><i class="fas fa-check-circle"></i> Delivery available in ${days} days for PIN ${pin}. Free delivery!</span>`;
+      } else {
+        res.innerHTML = `<span style="color:#EF4444;"><i class="fas fa-times-circle"></i> Please enter a valid 6-digit pincode.</span>`;
+      }
+    };
+
+    window.toggleWishlist = function() {
+      addToWishlist(p.id, p.title, p.price, p.images[0]);
+      const icon = document.getElementById('wishlistIcon');
+      const btn = document.getElementById('wishlistBtn');
+      icon.className = 'fas fa-heart';
+      btn.classList.add('wishlist-active');
+    };
+
+    window.shareProduct = function() {
+      if (navigator.share) {
+        navigator.share({ title: p.title, url: window.location.href });
+      } else {
+        navigator.clipboard.writeText(window.location.href).then(() => showToast('Link copied to clipboard!', 'success'));
+      }
+    };
+
+    // Update page title
+    document.title = `${p.title} | QuickBasket`;
+  })();
+  </script>
+</body>
+</html>

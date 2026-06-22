@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Dashboard | QuickBasket Premium Marketplace</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .dashboard-nav {
+      display: flex;
+      gap: 15px;
+      margin-bottom: var(--spacing-xl);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+    .dashboard-nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    .dashboard-nav-link:hover, .dashboard-nav-link.active {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Header -->
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo-container">
+        <div class="logo-icon"><i class="fas fa-shopping-bag"></i></div>
+        <span class="logo-text text-gradient">QuickBasket</span>
+      </a>
+      <div class="header-actions">
+        <span id="storeNameBadge" style="font-weight: bold; color: var(--primary);">Store View</span>
+        <button class="btn btn-secondary" onclick="logout()" style="padding: 5px 12px; font-size: 0.8rem;">Logout <i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section-padding" style="min-height: 80vh;">
+    <h2 class="section-title">Seller Management Dashboard</h2>
+    <p class="section-subtitle" style="margin-bottom: var(--spacing-lg);" id="sellerStatusText">Status: Checking...</p>
+
+    <!-- Navigation Tab bar for dashboard options -->
+    <div class="dashboard-nav">
+      <a href="seller-dashboard.html" class="dashboard-nav-link active"><i class="fas fa-chart-line"></i> Summary</a>
+      <a href="seller-products.html" class="dashboard-nav-link"><i class="fas fa-box"></i> My Products</a>
+      <a href="seller-add-product.html" class="dashboard-nav-link"><i class="fas fa-plus"></i> Add Product</a>
+      <a href="seller-orders.html" class="dashboard-nav-link"><i class="fas fa-shopping-cart"></i> Orders</a>
+      <a href="seller-earnings.html" class="dashboard-nav-link"><i class="fas fa-wallet"></i> Earnings</a>
+    </div>
+
+    <!-- Metrics Row -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-lg); margin-bottom: var(--spacing-2xl);">
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); text-align: center; border: var(--border-glass);">
+        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">TOTAL REVENUE</span>
+        <div style="font-size: 2rem; font-weight: 800; color: var(--primary); margin-top: 5px;" id="statTotalRevenue">₹0</div>
+      </div>
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); text-align: center; border: var(--border-glass);">
+        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">PLATFORM COMMISSION</span>
+        <div style="font-size: 2rem; font-weight: 800; color: var(--secondary); margin-top: 5px;" id="statCommission">₹0</div>
+      </div>
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); text-align: center; border: var(--border-glass);">
+        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">NET EARNINGS</span>
+        <div style="font-size: 2rem; font-weight: 800; color: #10B981; margin-top: 5px;" id="statNetEarnings">₹0</div>
+      </div>
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); text-align: center; border: var(--border-glass);">
+        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">PRODUCTS LISTED</span>
+        <div style="font-size: 2rem; font-weight: 800; color: var(--text-main); margin-top: 5px;" id="statTotalProducts">0</div>
+      </div>
+      <div class="glass-panel" style="padding: 20px; border-radius: var(--radius-lg); text-align: center; border: var(--border-glass);">
+        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">TOTAL ORDERS</span>
+        <div style="font-size: 2rem; font-weight: 800; color: var(--accent); margin-top: 5px;" id="statTotalOrders">0</div>
+      </div>
+    </div>
+
+    <!-- Details Section -->
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-xl); align-items: start;">
+      <!-- Recent Orders Table -->
+      <div class="glass-panel" style="padding: var(--spacing-xl); border-radius: var(--radius-xl); border: var(--border-glass);">
+        <h3 style="font-size: 1.25rem; margin-bottom: 20px;">Recent Orders</h3>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-muted);">
+                <th style="padding: 10px;">Order ID</th>
+                <th style="padding: 10px;">Customer</th>
+                <th style="padding: 10px;">Date</th>
+                <th style="padding: 10px;">Status</th>
+                <th style="padding: 10px;">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="recentOrdersBody">
+              <tr>
+                <td colspan="5" style="padding: 15px; text-align: center; color: var(--text-muted);">Loading recent orders...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: var(--spacing-lg);">
+        <!-- Top Products -->
+        <div class="glass-panel" style="padding: var(--spacing-lg); border-radius: var(--radius-xl); border: var(--border-glass);">
+          <h3 style="font-size: 1.25rem; margin-bottom: 15px;">Top Selling Products</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;" id="topProductsList">
+            <span style="color: var(--text-muted); font-size: 0.9rem;">Loading...</span>
+          </div>
+        </div>
+
+        <!-- Low Stock Alert -->
+        <div class="glass-panel" style="padding: var(--spacing-lg); border-radius: var(--radius-xl); border: var(--border-glass); border-color: rgba(239, 68, 68, 0.3);">
+          <h3 style="font-size: 1.25rem; margin-bottom: 15px; color: #EF4444;"><i class="fas fa-exclamation-triangle"></i> Low Stock Alert</h3>
+          <div style="display: flex; flex-direction: column; gap: 10px;" id="lowStockList">
+            <span style="color: var(--text-muted); font-size: 0.9rem;">Loading...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token) {
+      window.location.href = 'seller-login.html';
+    }
+
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = 'seller-login.html';
+    }
+
+    async function loadDashboard() {
+      try {
+        const response = await fetch(API_BASE + '/sellers/dashboard', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+
+        if (!response.ok) {
+          if (response.status === 401 || response.status === 403) {
+            logout();
+          }
+          throw new Error('Failed to load dashboard metrics');
+        }
+
+        const data = await response.json();
+
+        // Update Header and Status
+        document.getElementById('storeNameBadge').textContent = data.seller.storeName;
+        
+        const statusEl = document.getElementById('sellerStatusText');
+        if (data.seller.status === 'pending') {
+          statusEl.innerHTML = `<span style="background: rgba(245, 158, 11, 0.2); color: #F59E0B; padding: 4px 10px; border-radius: var(--radius-pill); font-weight: 600;">Status: Pending Approval (Product listing disabled)</span>`;
+        } else if (data.seller.status === 'approved') {
+          statusEl.innerHTML = `<span style="background: rgba(16, 185, 129, 0.2); color: #10B981; padding: 4px 10px; border-radius: var(--radius-pill); font-weight: 600;">Status: Approved & Active</span>`;
+        } else {
+          statusEl.innerHTML = `<span style="background: rgba(239, 68, 68, 0.2); color: #EF4444; padding: 4px 10px; border-radius: var(--radius-pill); font-weight: 600;">Status: ${data.seller.status.toUpperCase()}</span>`;
+        }
+
+        // Set metrics
+        document.getElementById('statTotalRevenue').textContent = '₹' + data.totalRevenue.toLocaleString('en-IN');
+        document.getElementById('statCommission').textContent = '₹' + data.platformCommission.toLocaleString('en-IN');
+        document.getElementById('statNetEarnings').textContent = '₹' + data.netEarnings.toLocaleString('en-IN');
+        document.getElementById('statTotalProducts').textContent = data.totalProducts;
+        document.getElementById('statTotalOrders').textContent = data.totalOrders;
+
+        // Render Recent Orders
+        const recentOrdersEl = document.getElementById('recentOrdersBody');
+        recentOrdersEl.innerHTML = '';
+        if (data.recentOrders.length === 0) {
+          recentOrdersEl.innerHTML = '<tr><td colspan="5" style="padding:15px; text-align:center; color:var(--text-muted);">No orders found.</td></tr>';
+        } else {
+          data.recentOrders.forEach(ord => {
+            const tr = document.createElement('tr');
+            tr.style.borderBottom = '1px solid var(--border-color)';
+            tr.innerHTML = `
+              <td style="padding:12px;"><strong>${ord.id}</strong></td>
+              <td style="padding:12px;">${ord.customerName}</td>
+              <td style="padding:12px;">${new Date(ord.createdAt).toLocaleDateString()}</td>
+              <td style="padding:12px;"><span style="color:#10B981; font-weight:600;">${ord.status}</span></td>
+              <td style="padding:12px; font-weight:bold;">₹${ord.totalPrice.toLocaleString('en-IN')}</td>
+            `;
+            recentOrdersEl.appendChild(tr);
+          });
+        }
+
+        // Render Top Products
+        const topProductsEl = document.getElementById('topProductsList');
+        topProductsEl.innerHTML = '';
+        if (data.topSellingProducts.length === 0) {
+          topProductsEl.innerHTML = '<span style="color: var(--text-muted); font-size: 0.9rem;">No sales yet.</span>';
+        } else {
+          data.topSellingProducts.forEach(prod => {
+            const div = document.createElement('div');
+            div.style.display = 'flex';
+            div.style.justify = 'space-between';
+            div.style.borderBottom = '1px solid var(--border-color)';
+            div.style.paddingBottom = '8px';
+            div.innerHTML = `
+              <span style="font-weight:500; font-size:0.9rem; max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${prod.name}</span>
+              <strong style="color:var(--primary); font-size:0.9rem;">${prod.quantity} units</strong>
+            `;
+            topProductsEl.appendChild(div);
+          });
+        }
+
+        // Render Low Stock
+        const lowStockEl = document.getElementById('lowStockList');
+        lowStockEl.innerHTML = '';
+        if (data.lowStockProducts.length === 0) {
+          lowStockEl.innerHTML = '<span style="color: #10B981; font-size: 0.9rem;">All products fully stocked!</span>';
+        } else {
+          data.lowStockProducts.forEach(prod => {
+            const div = document.createElement('div');
+            div.style.display = 'flex';
+            div.style.justify = 'space-between';
+            div.innerHTML = `
+              <span style="font-size:0.85rem; max-width:70%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${prod.name}</span>
+              <strong style="color:#EF4444; font-size:0.85rem;">Stock: ${prod.stock}</strong>
+            `;
+            lowStockEl.appendChild(div);
+          });
+        }
+
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    window.onload = loadDashboard;
+  </script>
+</body>
+</html>
